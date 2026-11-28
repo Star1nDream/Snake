@@ -16,7 +16,7 @@ int main()
 
         ClearBackground(RAYWHITE);
 
-        DrawText("Hello, Raylib!", 280, 280, 30, DARKGRAY);
+        DrawText("Hello, Raylib! :D", 280, 280, 30, DARKGRAY);
 
         EndDrawing();
     }
