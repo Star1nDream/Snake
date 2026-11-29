@@ -1,10 +1,11 @@
 
 #include "raylib.h"
+#include "color.h"
 
 int main()
 {
-    const int screenWidth = 800;
-    const int screenHeight = 600;
+    const int screenWidth = 960;
+    const int screenHeight = 540;
 
     InitWindow(screenWidth, screenHeight, "Snake");
 
@@ -14,9 +15,9 @@ int main()
     {
         BeginDrawing();
 
-        ClearBackground(RAYWHITE);
+        ClearBackground(Grey[0]);
 
-        DrawText("Hello, Raylib! :D", 280, 280, 30, DARKGRAY);
+        DrawText(":D", 450, 250, 30, Grey[6]);
 
         EndDrawing();
     }

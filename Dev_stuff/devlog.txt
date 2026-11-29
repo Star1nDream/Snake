@@ -1,0 +1,23 @@
+
+26/11/29 --Aster
+added a lot of stuff lol
+    -color palette
+        -grey 0~6
+        -red, yellow, green, blue, purple 0~3
+    -img resource
+        -snake_head
+        -snake body 1~5
+        -snake_tail
+        but it looks bad in a way hard to explain lol
+    -texturetest.cpp for display & feature test
+    -this devlog and note
+kinda fun
+TODO:
+    put snake into grid and make it go vroooom
+    figure out how to draw grid if it's customizable
+        prob make drawing grid into a seperate file/function
+    figure out the arrangment of screen
+    test draw UI and one boss
+        prob Lachesis first
+    maybe figure out better snake design but this can wait
+Over and out, for now.

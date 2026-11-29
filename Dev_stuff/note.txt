@@ -1,0 +1,9 @@
+IMG_DIR : in CMakeList, short for /resouce/img
+    use IMG_DIR "/snake/snake_head.png" as path for snake head
+constexpr is define with a type (?)
+array : array<type, length> arrayname
+Texture2D: file type for texture
+ctrl+click to view the source and it kinda helps, to know what to put and related syntax available
+
+Be brave
+Try and find out
