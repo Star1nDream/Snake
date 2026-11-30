@@ -31,8 +31,10 @@ int main()
 
     // 載入蛇節圖片
     Texture2D snake_head = LoadTexture(IMG_DIR "/snake/snake_head.png");
+    Texture2D snake_body = LoadTexture(IMG_DIR "/snake/snake_body.png");
     LoadSnakeTextures();
     Texture2D snake_tail = LoadTexture(IMG_DIR "/snake/snake_tail.png");
+    Texture2D start = LoadTexture(IMG_DIR "/ui/start_0.png");
 
     // 確認圖片是否成功載入
     if (snake_tail.id == 0 )
@@ -53,10 +55,12 @@ int main()
         //DrawLineEx({234, 0}, {234, screen_h }, 6.0f, Grey[2]);
 
         //inner gird
-        for(int i=1;i<24;i++)
+        int a=20;
+        int b=480/a;
+        for(int i=1;i<a;i++)
         {
-            DrawRectangle(240+20*i-1, 30, 2, 480, Grey[1]);
-            DrawRectangle(240, 30+20*i-1, 480, 2, Grey[1]);
+            DrawRectangle(240+b*i-1, 30, 2, 480, Grey[1]);
+            DrawRectangle(240, 30+b*i-1, 480, 2, Grey[1]);
         }
         //outer grid
         DrawRectangle(236, 26, 4, 488, Grey[2]);
@@ -68,11 +72,17 @@ int main()
         // draw snake 
 
         DrawTextureEx(snake_head, Vector2{50, 150}, 0.0f, 1.0f, WHITE);
-        for(int i=0;i<4;i++)
+        for(int i=0;i<3;i++)
+        {
+            DrawTextureEx(snake_body, Vector2{74+24*i, 150}, 0.0f, 1.0f, WHITE);
+        }
+        
+        /*for(int i=0;i<4;i++)
         {
             DrawTextureEx(snake_img[i], Vector2{70+20*i, 150}, 0.0f, 1.0f, WHITE);
-        }
-        DrawTextureEx(snake_tail, Vector2{150, 150}, 0.0f, 1.0f, WHITE);
+        }*/
+        DrawTextureEx(snake_tail, Vector2{146, 150}, 0.0f, 1.0f, WHITE);
+        DrawTextureEx(start, Vector2{500, 150}, 0.0f, 1.0f, WHITE);
 
         /*DrawTextureEx(snake, Vector2{200, 150}, 0.0f, 1.5f, WHITE);
         DrawTextureEx(snake, Vector2{400, 150}, 0.0f, 2.0f, WHITE);
@@ -85,6 +95,7 @@ int main()
     UnloadTexture(snake_head);
     UnloadSnakeTextures();
     UnloadTexture(snake_tail);
+    UnloadTexture(start);
 
     CloseWindow();
 

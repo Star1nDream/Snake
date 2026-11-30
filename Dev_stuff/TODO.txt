@@ -1,0 +1,9 @@
+TIME SCHEDUAL
+figure out how to do snake moving animation
+put snake into grid and make it go vroooom
+figure out how to draw grid if it's customizable
+    prob make drawing grid into a seperate file/function
+figure out the arrangment of screen
+test draw UI and one boss
+    prob Lachesis first
+//maybe figure out better snake design but this can wait

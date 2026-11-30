@@ -1,4 +1,14 @@
 
+26/11/30 --Aster
+redraw snake
+    a bit better now
+resized arena to 20*20 and base img size 24*24
+draw and added start button
+done ui & layout draft
+decided that the icon for switching between normal and gods mode is an apple
+    snake, apple, gods. it just fits so well
+Over and out, for now.
+
 26/11/29 --Aster
 added a lot of stuff lol
     -color palette
@@ -12,12 +22,4 @@ added a lot of stuff lol
     -texturetest.cpp for display & feature test
     -this devlog and note
 kinda fun
-TODO:
-    put snake into grid and make it go vroooom
-    figure out how to draw grid if it's customizable
-        prob make drawing grid into a seperate file/function
-    figure out the arrangment of screen
-    test draw UI and one boss
-        prob Lachesis first
-    maybe figure out better snake design but this can wait
 Over and out, for now.
