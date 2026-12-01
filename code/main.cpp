@@ -2,16 +2,20 @@
 #include "raylib.h"
 #include "color.h"
 #include "RSCManager.h"
-
+#include "menu.h"
+#include "flow.h"
+#include "render.h"
 
 
 int main()
 {
-    // 初始化視窗
+    // innit window
     float screen_w = 960;
     float screen_h = 540;
     InitWindow(screen_w, screen_h, "Snake");
     SetTargetFPS(60);
+
+    FlowInit();
 
     //Load
     if(Load())
@@ -19,17 +23,19 @@ int main()
         return 1;
     }
 
-    // 遊戲主迴圈
+    // main game loop
     while (!WindowShouldClose())
     {
-        BeginDrawing();
+        FlowUpdate();
 
+        BeginDrawing();
         ClearBackground(Grey[0]);
+        Render();
 
         EndDrawing();
     }
 
-    // 釋放資源
+    // unload
     Unload();
 
     CloseWindow();

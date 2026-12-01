@@ -3,9 +3,17 @@
 added RSCManager to process load resource stuff
 but didnt integrate texturetext well so it cant run fo now
 next step is to make snake logic file or smth
-(1246
+=1246=
 changed texturetest back to the version with load built in 
 changed snake and start ui (grey0 outline)
+=2011=
+added a lot functions this afternoon
+-flow to constantly check for game state change signal
+-map to draw arena grid
+-menu to process main menu & arena settion & ui & possibly pause menu
+-render to command other functions to draw
+Big process I would say
+now we wait for @Sunya to complete snake logic 
 Over and out, for now
 
 26/11/30 --Aster

@@ -1,15 +1,16 @@
 //#include "raylib.h"
-#include "color.h"
+//#include "color.h"
 #include "RSCManager.h"
 
-//declare resource
+//declare img
 //#define SNAKE_TEXTURE_COUNT 5
 Texture2D snake_img[SNAKE_TEXTURE_COUNT]; //array for snake body img
 Texture2D snake_head;
 Texture2D snake_body;
 Texture2D snake_tail;
-Texture2D start;
-
+Texture2D startbt[2];
+//Font
+Font pixeloid;
 
 int LoadAndCheck(Texture2D* texture, const char* path)
 {
@@ -42,6 +43,8 @@ void UnloadSnakeTextures()
     }
 }
 
+
+//Function
 int Load()
 {
     int l=1; //check if any load failed
@@ -49,8 +52,13 @@ int Load()
     l*=LoadAndCheck(&snake_body, IMG_DIR "/snake/snake_body.png");
     //l*=LoadSnakeTextures();
     l*=LoadAndCheck(&snake_tail, IMG_DIR "/snake/snake_tail.png");
-    l*=LoadAndCheck(&start, IMG_DIR "/ui/start_0.png");
-
+    for(int i=0;i<2;i++)
+    {
+        l*=LoadAndCheck(&startbt[i], TextFormat(IMG_DIR "/ui/start_%d.png",i));
+    }
+    pixeloid = LoadFont(FONT_DIR "/pixeloid_sans/PixeloidSans.ttf");
+    l*=pixeloid.texture.id;
+    
     if(!l)
     {
         TraceLog(LOG_ERROR, "Failed to load some texture!");
@@ -66,5 +74,9 @@ void Unload()
     UnloadTexture(snake_body);
     //UnloadSnakeTextures();
     UnloadTexture(snake_tail);
-    UnloadTexture(start);
+    for (Texture2D texture : startbt)
+    {
+        UnloadTexture(texture);
+    }
+    UnloadFont(pixeloid);
 }
