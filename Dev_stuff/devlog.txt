@@ -1,4 +1,10 @@
 
+26/12/01 --Aster
+added RSCManager to process load resource stuff
+but didnt integrate texturetext well so it cant run fo now
+next step is to make snake logic file or smth
+Over and out, for now
+
 26/11/30 --Aster
 redraw snake
     a bit better now

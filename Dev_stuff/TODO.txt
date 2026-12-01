@@ -7,3 +7,4 @@ figure out the arrangment of screen
 test draw UI and one boss
     prob Lachesis first
 //maybe figure out better snake design but this can wait
+    try grey0 lineart?

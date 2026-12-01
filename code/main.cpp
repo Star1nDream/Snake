@@ -1,26 +1,36 @@
 
 #include "raylib.h"
 #include "color.h"
+#include "RSCManager.h"
+
+
 
 int main()
 {
-    const int screenWidth = 960;
-    const int screenHeight = 540;
-
-    InitWindow(screenWidth, screenHeight, "Snake");
-
+    // 初始化視窗
+    float screen_w = 960;
+    float screen_h = 540;
+    InitWindow(screen_w, screen_h, "Snake");
     SetTargetFPS(60);
 
+    //Load
+    if(Load())
+    {
+        return 1;
+    }
+
+    // 遊戲主迴圈
     while (!WindowShouldClose())
     {
         BeginDrawing();
 
         ClearBackground(Grey[0]);
 
-        DrawText(":D", 450, 250, 30, Grey[6]);
-
         EndDrawing();
     }
+
+    // 釋放資源
+    Unload();
 
     CloseWindow();
 
