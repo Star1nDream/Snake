@@ -14,8 +14,8 @@ void MapDraw()
         DrawRectangle(480-GRID*w/2, 270-GRID*(h-2*i)/2-1, GRID*w, 2, Grey[1]);
     }
     //outer grid
-    DrawRectangle(480-GRID*w/2, 270-GRID*h/2, 4, GRID*h, Grey[2]);
-    DrawRectangle(480+GRID*w/2, 270-GRID*h/2, 4, GRID*h, Grey[2]);
-    DrawRectangle(480-GRID*w/2, 270-GRID*h/2, GRID*w, 4, Grey[2]);
-    DrawRectangle(480-GRID*w/2, 270+GRID*h/2, GRID*w+4, 4, Grey[2]);
+    DrawRectangle(480-GRID*w/2-2, 270-GRID*h/2, 4, GRID*h, Grey[2]);
+    DrawRectangle(480+GRID*w/2-2, 270-GRID*h/2, 4, GRID*h, Grey[2]);
+    DrawRectangle(480-GRID*w/2-2, 270-GRID*h/2-2, GRID*w+4, 4, Grey[2]);
+    DrawRectangle(480-GRID*w/2-2, 270+GRID*h/2-2, GRID*w+4, 4, Grey[2]);
 }
