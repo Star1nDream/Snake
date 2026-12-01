@@ -1,7 +1,26 @@
 
 #include "raylib.h"
 #include "color.h"
-#include "RSCManager.h"
+//#include "RSCManager.h"
+
+constexpr int SNAKE_TEXTURE_COUNT = 5;
+std::array<Texture2D, SNAKE_TEXTURE_COUNT> snake_img; //array for snake body img
+
+void LoadSnakeTextures() //Load all snake body variant img
+{
+    for (int i = 0; i < SNAKE_TEXTURE_COUNT; i++)
+    {
+        const char* path = TextFormat(IMG_DIR "/snake/snake_%d.png", i+1);
+        snake_img[i] = LoadTexture(path);
+    }
+}
+void UnloadSnakeTextures()
+{
+    for (Texture2D texture : snake_img)
+    {
+        UnloadTexture(texture);
+    }
+}
 
 int main()
 {
@@ -12,8 +31,17 @@ int main()
     SetTargetFPS(60);
 
     // 載入蛇節圖片
-    if(Load())
+    Texture2D snake_head = LoadTexture(IMG_DIR "/snake/snake_head.png");
+    Texture2D snake_body = LoadTexture(IMG_DIR "/snake/snake_body.png");
+    LoadSnakeTextures();
+    Texture2D snake_tail = LoadTexture(IMG_DIR "/snake/snake_tail.png");
+    Texture2D start = LoadTexture(IMG_DIR "/ui/start_0.png");
+
+    // 確認圖片是否成功載入
+    if (snake_tail.id == 0 )
     {
+        TraceLog(LOG_ERROR, "Failed to load snake texture!");
+        CloseWindow();
         return 1;
     }
 
@@ -65,7 +93,10 @@ int main()
     }
 
     // 釋放資源
-    Unload();
+    UnloadTexture(snake_head);
+    UnloadSnakeTextures();
+    UnloadTexture(snake_tail);
+    UnloadTexture(start);
 
     CloseWindow();
 

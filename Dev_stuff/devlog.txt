@@ -3,6 +3,9 @@
 added RSCManager to process load resource stuff
 but didnt integrate texturetext well so it cant run fo now
 next step is to make snake logic file or smth
+(1246
+changed texturetest back to the version with load built in 
+changed snake and start ui (grey0 outline)
 Over and out, for now
 
 26/11/30 --Aster
