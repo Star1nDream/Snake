@@ -20,6 +20,7 @@ int main()
     {
         return 1;
     }
+    SetWindowIcon(icon);
 
     //lovely innit
     FlowInit();

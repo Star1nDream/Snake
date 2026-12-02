@@ -9,6 +9,8 @@ extern Texture2D snake_body;
 extern Texture2D snake_tail;
 extern Texture2D start_img[2];
 extern Texture2D apple_big_img;
+extern Texture2D apple;
+extern Image icon; 
 
 extern Font pixeloid;
 

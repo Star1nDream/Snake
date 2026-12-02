@@ -10,6 +10,8 @@ Texture2D snake_body;
 Texture2D snake_tail;
 Texture2D start_img[2];
 Texture2D apple_big_img;
+Texture2D apple;
+Image icon;
 //Font
 Font pixeloid;
 
@@ -58,6 +60,9 @@ int Load()
         l*=LoadAndCheck(&start_img[i], TextFormat(IMG_DIR "/ui/start_%d.png",i));
     }
     l*=LoadAndCheck(&apple_big_img, IMG_DIR "/ui/apple_big.png");
+    l*=LoadAndCheck(&apple, IMG_DIR "/food/apple.png");
+    icon =LoadImage(IMG_DIR "/food/apple.png");
+
     pixeloid = LoadFont(FONT_DIR "/pixeloid_sans/PixeloidSans.ttf");
     l*=pixeloid.texture.id;
     
@@ -81,5 +86,7 @@ void Unload()
         UnloadTexture(texture);
     }
     UnloadTexture(apple_big_img);
+    UnloadTexture(apple);
+    UnloadImage(icon);
     UnloadFont(pixeloid);
 }
