@@ -1,4 +1,7 @@
 
+26/12/02 --Aster
+added the in game overlay ouline for status and boss panel 
+
 26/12/01 --Aster
 added RSCManager to process load resource stuff
 but didnt integrate texturetext well so it cant run fo now

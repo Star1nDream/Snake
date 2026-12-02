@@ -1,10 +1,17 @@
 #include "menu.h"
 #include "color.h"
 
+static int w;
+static int h;
+
+void MapInnit()
+{
+    w = GetArenaWidth();
+    h = GetArenaHeight();
+}
+
 void MapDraw()
 {
-    int w = GetArenaWidth();
-    int h = GetArenaHeight();
     for(int i=1;i<w;i++)
     {
         DrawRectangle(480-GRID*(w-2*i)/2-1, 270-GRID*h/2, 2, GRID*h, Grey[1]);

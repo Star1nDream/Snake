@@ -1,5 +1,6 @@
 #include "flow.h"
 #include "menu.h"
+#include "map.h"
 
 static GameState state = MAIN_MENU;
 
@@ -22,6 +23,8 @@ void FlowUpdate()
         {
             if (ArenaSetupUpdate())
             {
+
+                MapInnit();
                 state = PLAYING;
             }
         }

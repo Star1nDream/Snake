@@ -2,6 +2,7 @@
 #include "menu.h"
 #include "RSCManager.h"
 #include <math.h>
+#include "color.h"
 
 
 Rectangle startBounds = { 360, 400, 240, 72 };
@@ -178,7 +179,15 @@ void ArenaSetupDraw()
 //in game overlaty
 void OverlayDraw()
 {
-    
+    DrawRectangle(16, 16, 4, 508, Grey[1]);
+    DrawRectangle(220, 16, 4, 508, Grey[1]);
+    DrawRectangle(16, 16, 208, 4, Grey[1]);
+    DrawRectangle(16, 520, 208, 4, Grey[1]);
+
+    DrawRectangle(736, 16, 4, 508, Grey[1]);
+    DrawRectangle(940, 16, 4, 508, Grey[1]);
+    DrawRectangle(736, 16, 208, 4, Grey[1]);
+    DrawRectangle(736, 520, 208, 4, Grey[1]);
 }
 
 
