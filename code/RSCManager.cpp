@@ -8,7 +8,8 @@ Texture2D snake_img[SNAKE_TEXTURE_COUNT]; //array for snake body img
 Texture2D snake_head;
 Texture2D snake_body;
 Texture2D snake_tail;
-Texture2D startbt[2];
+Texture2D start_img[2];
+Texture2D apple_big_img;
 //Font
 Font pixeloid;
 
@@ -54,8 +55,9 @@ int Load()
     l*=LoadAndCheck(&snake_tail, IMG_DIR "/snake/snake_tail.png");
     for(int i=0;i<2;i++)
     {
-        l*=LoadAndCheck(&startbt[i], TextFormat(IMG_DIR "/ui/start_%d.png",i));
+        l*=LoadAndCheck(&start_img[i], TextFormat(IMG_DIR "/ui/start_%d.png",i));
     }
+    l*=LoadAndCheck(&apple_big_img, IMG_DIR "/ui/apple_big.png");
     pixeloid = LoadFont(FONT_DIR "/pixeloid_sans/PixeloidSans.ttf");
     l*=pixeloid.texture.id;
     
@@ -74,9 +76,10 @@ void Unload()
     UnloadTexture(snake_body);
     //UnloadSnakeTextures();
     UnloadTexture(snake_tail);
-    for (Texture2D texture : startbt)
+    for (Texture2D texture : start_img)
     {
         UnloadTexture(texture);
     }
+    UnloadTexture(apple_big_img);
     UnloadFont(pixeloid);
 }

@@ -2,11 +2,13 @@
 #include "raylib.h"
 // Texture declarations
 #define SNAKE_TEXTURE_COUNT 5
+
 extern Texture2D snake_img[SNAKE_TEXTURE_COUNT];
 extern Texture2D snake_head;
 extern Texture2D snake_body;
 extern Texture2D snake_tail;
-extern Texture2D startbt[2];
+extern Texture2D start_img[2];
+extern Texture2D apple_big_img;
 
 extern Font pixeloid;
 

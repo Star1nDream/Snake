@@ -2,6 +2,11 @@
 26/12/02 --Aster
 added the in game overlay ouline for status and boss panel 
 added apple img
+OOP'd the button
+    learning OOP in th big '26 wa not on my checklist
+    kinds fun reworking my sh!t code
+added mode switch apple
+Over and out, for now.
 
 26/12/01 --Aster
 added RSCManager to process load resource stuff
@@ -18,7 +23,7 @@ added a lot functions this afternoon
 -render to command other functions to draw
 Big process I would say
 now we wait for @Sunya to complete snake logic 
-Over and out, for now
+Over and out, for now.
 
 26/11/30 --Aster
 redraw snake

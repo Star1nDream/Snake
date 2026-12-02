@@ -3,37 +3,33 @@
 #include "RSCManager.h"
 #include <math.h>
 #include "color.h"
+#include "button.h"
 
+//buttonsssss
+RecButton start_bt, ArnSt_bt;
+CirButton apple_bt;
 
-Rectangle startBounds = { 360, 400, 240, 72 };
-
-//main menu
-bool MenuUpdate()// detect if player clicked start button in main menu
+void UIInnit()
 {
-    Vector2 mouse = GetMousePosition();
-
-    bool hover = CheckCollisionPointRec(mouse, startBounds);
-
-    if (hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-    {
-        return true;
-    }
-
-    return false;
-}
-void MenuDraw()
-{
-    Vector2 mouse = GetMousePosition();
-
-    bool hover = CheckCollisionPointRec(mouse, startBounds);
-
-    DrawTexture(
-        startbt[hover ? 1 : 0],
-        startBounds.x,
-        startBounds.y,
-        WHITE
+    start_bt = RecButton(
+        { 360, 400, 240, 72 },
+        start_img[0],
+        start_img[1]
+    );
+    ArnSt_bt = RecButton(
+        { 360, 400, 240, 72 },
+        start_img[0],
+        start_img[1]
+    );
+    apple_bt = CirButton(
+        {480, 270},
+        50,
+        apple_big_img,
+        apple_big_img
     );
 }
+
+
 
 //arena setting
 static int arenaWidth = 10;
@@ -50,13 +46,12 @@ int GetArenaWidth()
 {
     return arenaWidth;
 }
-
 int GetArenaHeight()
 {
     return arenaHeight;
 }
 
-static void UpdateSlider(//obj for slider (?
+static void UpdateSlider( //obj for slider (kind of)
     Rectangle bounds,
     int& value,
     bool& dragging
@@ -96,16 +91,7 @@ bool ArenaSetupUpdate()
     UpdateSlider(widthSlider, arenaWidth, draggingWidth);
     UpdateSlider(heightSlider, arenaHeight, draggingHeight);
 
-    Vector2 mouse = GetMousePosition();
-
-    bool hover = CheckCollisionPointRec(mouse, confirmButton);
-
-    if (hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-    {
-        return true;
-    }
-
-    return false;
+    return ArnSt_bt.IsClicked();
 }
 
 static void DrawSlider
@@ -116,64 +102,53 @@ static void DrawSlider
 )
 {
     float ratio = (value - 5) / 15.0f;
-
     float knobX = bounds.x + ratio * bounds.width;
 
-    DrawTextEx(
+    DrawTextEx( // option title
         pixeloid,
         label, 
         {bounds.x, bounds.y - 35}, 
         20, 
         1,
-        WHITE);
+        Grey[5]);
 
-    DrawRectangleRec(bounds, GRAY);
+    DrawRectangleRec(bounds, Grey[3]); //pole
 
-    DrawCircle(
+    DrawCircle( //dot
         (int)knobX,
         (int)(bounds.y + bounds.height / 2),
         10,
-        WHITE
+        Grey[5]
     );
 
-    DrawTextEx(
+    DrawTextEx( // w&h number
         pixeloid,
         TextFormat("%d", value),
         {bounds.x + bounds.width-20,
         bounds.y - 35},
         20,
         0.5,
-        WHITE
+        Grey[5]
     );
 }
 
 void ArenaSetupDraw()
 {
     // Interface background
-    DrawRectangle(250, 120, 460, 400, Fade(BLACK, 0.85f));
-    DrawRectangleLines(250, 120, 460, 400, WHITE);
-    DrawTextEx(
+    DrawRectangle(250, 120, 460, 400, Grey[1]); //background
+    DrawRectangleLinesEx({250, 120, 460, 400}, 2, Grey[3]); // outline
+    DrawTextEx( //title
         pixeloid,
         "ARENA CONFIGURATION",
         { 340, 155 },
         28,
         1,
-        WHITE
+        Grey[5]
     );
 
     DrawSlider(widthSlider, arenaWidth, "Width");
     DrawSlider(heightSlider, arenaHeight, "Height");
-
-    Vector2 mouse = GetMousePosition();
-
-    bool hover = CheckCollisionPointRec(mouse, confirmButton);
-
-    DrawTexture(
-        startbt[hover ? 1 : 0],
-        (int)confirmButton.x,
-        (int)confirmButton.y,
-        WHITE
-    );
+    ArnSt_bt.Draw();
 }
 
 //in game overlaty

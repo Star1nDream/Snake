@@ -9,6 +9,12 @@ enum GameState
     GAME_OVER
 };
 
+enum GameMode
+{
+    NORMAL,
+    HARD
+};
+
 void FlowInit();
 void FlowUpdate();
 GameState GetGameState();

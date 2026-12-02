@@ -1,8 +1,8 @@
 #include "menu.h"
 #include "color.h"
 
-static int w;
-static int h;
+static int w=20;
+static int h=20;
 
 void MapInnit()
 {

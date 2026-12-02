@@ -3,9 +3,11 @@
 #include "map.h"
 
 static GameState state = MAIN_MENU;
+static GameMode mode = NORMAL;
 
 void FlowInit()
 {
+    mode = NORMAL;
     state = MAIN_MENU;
 }
 
@@ -14,16 +16,35 @@ void FlowUpdate()
     switch (state)
     {
         case MAIN_MENU:
-            if (MenuUpdate())
+            if (apple_bt.IsClicked())
             {
-                state = ARENA_SETTING;
+                if(mode == NORMAL)
+                {
+                    mode = HARD;
+                    TraceLog(LOG_INFO, "GameMode: Hard");
+                }
+                else
+                {
+                    mode = NORMAL;
+                    TraceLog(LOG_INFO, "GameMode: Normal");
+                }
+            }
+            if (start_bt.IsClicked())
+            {
+                if(mode == NORMAL)
+                {
+                    state = ARENA_SETTING;
+                }
+                else
+                {
+                    state = PLAYING;
+                }
             }
             break;
         case ARENA_SETTING:
         {
             if (ArenaSetupUpdate())
             {
-
                 MapInnit();
                 state = PLAYING;
             }
@@ -45,4 +66,8 @@ void FlowUpdate()
 GameState GetGameState()
 {
     return state;
+}
+GameMode GetGamemode()
+{
+    return mode;
 }

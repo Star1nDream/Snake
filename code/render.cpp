@@ -1,6 +1,7 @@
 #include "menu.h"
 #include "flow.h"
 #include "map.h"
+#include "raylib.h"
 
 void Render()
 {
@@ -8,7 +9,8 @@ void Render()
     {
         case MAIN_MENU:
         {
-            MenuDraw();
+            start_bt.Draw();
+            apple_bt.Draw();
             break;
         }
         case ARENA_SETTING:

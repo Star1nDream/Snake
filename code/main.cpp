@@ -15,13 +15,15 @@ int main()
     InitWindow(screen_w, screen_h, "Snake");
     SetTargetFPS(60);
 
-    FlowInit();
-
     //Load
     if(Load())
     {
         return 1;
     }
+
+    //lovely innit
+    FlowInit();
+    UIInnit();
 
     // main game loop
     while (!WindowShouldClose())
