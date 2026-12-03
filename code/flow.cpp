@@ -47,6 +47,7 @@ void FlowUpdate(FlowData* flow, MapData* map)
                 MapInnit(map);
                 flow->state = PLAYING;
             }
+            break;
         }
         case PLAYING:
             SnakeInput();
