@@ -1,4 +1,11 @@
 #pragma once
 
-void MapInnit();
-void MapDraw();
+struct MapData
+{
+    int w;
+    int h;
+};
+
+
+void MapInnit(MapData* map);
+void MapDraw(MapData* map);

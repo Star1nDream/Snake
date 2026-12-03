@@ -1,28 +1,29 @@
 #include "menu.h"
+#include "map.h"
 #include "color.h"
 
-static int w=20;
-static int h=20;
+/*static int w=20;
+static int h=20;*/ 
 
-void MapInnit()
+void MapInnit(MapData* map)
 {
-    w = GetArenaWidth();
-    h = GetArenaHeight();
+    map->w = GetArenaWidth();
+    map->h = GetArenaHeight();
 }
 
-void MapDraw()
+void MapDraw(MapData* map)
 {
-    for(int i=1;i<w;i++)
+    for(int i=1;i<map->w;i++)
     {
-        DrawRectangle(480-GRID*(w-2*i)/2-1, 270-GRID*h/2, 2, GRID*h, Grey[1]);
+        DrawRectangle(480-GRID*(map->w-2*i)/2-1, 270-GRID*map->h/2, 2, GRID*map->h, Grey[1]);
     }
-    for(int i=1;i<h;i++)
+    for(int i=1;i<map->h;i++)
     {
-        DrawRectangle(480-GRID*w/2, 270-GRID*(h-2*i)/2-1, GRID*w, 2, Grey[1]);
+        DrawRectangle(480-GRID*map->w/2, 270-GRID*(map->h-2*i)/2-1, GRID*map->w, 2, Grey[1]);
     }
     //outer grid
-    DrawRectangle(480-GRID*w/2-2, 270-GRID*h/2, 4, GRID*h, Grey[2]);
-    DrawRectangle(480+GRID*w/2-2, 270-GRID*h/2, 4, GRID*h, Grey[2]);
-    DrawRectangle(480-GRID*w/2-2, 270-GRID*h/2-2, GRID*w+4, 4, Grey[2]);
-    DrawRectangle(480-GRID*w/2-2, 270+GRID*h/2-2, GRID*w+4, 4, Grey[2]);
+    DrawRectangle(480-GRID*map->w/2-2, 270-GRID*map->h/2, 4, GRID*map->h, Grey[2]);
+    DrawRectangle(480+GRID*map->w/2-2, 270-GRID*map->h/2, 4, GRID*map->h, Grey[2]);
+    DrawRectangle(480-GRID*map->w/2-2, 270-GRID*map->h/2-2, GRID*map->w+4, 4, Grey[2]);
+    DrawRectangle(480-GRID*map->w/2-2, 270+GRID*map->h/2-2, GRID*map->w+4, 4, Grey[2]);
 }

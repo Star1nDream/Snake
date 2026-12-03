@@ -1,3 +1,16 @@
+button ======
+flow /////////
+main =========
+map ////////
+menu
+render ======
+RSCManager
+
+snake
+
+
+
+
 TIME SCHEDUAL
 figure out how to do snake moving animation
 put snake into grid and make it go vroooom
