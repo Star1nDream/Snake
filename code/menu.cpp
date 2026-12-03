@@ -155,14 +155,14 @@ void ArenaSetupDraw()
 void OverlayDraw()
 {
     DrawRectangle(16, 16, 4, 508, Grey[1]);
-    DrawRectangle(220, 16, 4, 508, Grey[1]);
-    DrawRectangle(16, 16, 208, 4, Grey[1]);
-    DrawRectangle(16, 520, 208, 4, Grey[1]);
+    DrawRectangle(212, 16, 4, 508, Grey[1]);
+    DrawRectangle(16, 16, 200, 4, Grey[1]);
+    DrawRectangle(16, 520, 200, 4, Grey[1]);
 
-    DrawRectangle(736, 16, 4, 508, Grey[1]);
+    DrawRectangle(744, 16, 4, 508, Grey[1]);
     DrawRectangle(940, 16, 4, 508, Grey[1]);
-    DrawRectangle(736, 16, 208, 4, Grey[1]);
-    DrawRectangle(736, 520, 208, 4, Grey[1]);
+    DrawRectangle(744, 16, 200, 4, Grey[1]);
+    DrawRectangle(744, 520, 200, 4, Grey[1]);
 }
 
 
