@@ -4,7 +4,7 @@
 #include "raylib.h"
 #include "snake.h"
 
-void Render(FlowData* flow)
+void Render(FlowData* flow, MapData* map)
 {
     switch (GetGameState(flow))
     {
@@ -21,7 +21,7 @@ void Render(FlowData* flow)
         }
         case PLAYING:
         {
-            MapDraw();
+            MapDraw(map);
             OverlayDraw();
             SnakeDraw();
             break;

@@ -6,6 +6,7 @@
 #include "flow.h"
 #include "render.h"
 #include "snake.h"
+#include "map.h"
 
 
 int main()
@@ -18,6 +19,7 @@ int main()
 
     //cant use global variables in sub files so here comes the long @$$ declaration
     FlowData flow;
+    MapData map;
 
     //Load
     if(Load())
@@ -34,11 +36,11 @@ int main()
     // main game loop
     while (!WindowShouldClose())
     {
-        FlowUpdate(&flow);
+        FlowUpdate(&flow, &map);
 
         BeginDrawing();
         ClearBackground(Grey[0]);
-        Render(&flow);
+        Render(&flow, &map);
 
         EndDrawing();
     }

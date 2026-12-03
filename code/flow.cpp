@@ -10,7 +10,7 @@ void FlowInit(FlowData* flow)
     flow ->state = MAIN_MENU;
 }
 
-void FlowUpdate(FlowData* flow)
+void FlowUpdate(FlowData* flow, MapData* map)
 {
     switch (flow -> state)
     {
@@ -44,7 +44,7 @@ void FlowUpdate(FlowData* flow)
         {
             if (ArenaSetupUpdate())
             {
-                MapInnit();
+                MapInnit(map);
                 flow->state = PLAYING;
             }
         }
