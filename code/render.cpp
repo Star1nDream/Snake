@@ -11,8 +11,8 @@ void Render(Data* data)
     {
         case MAIN_MENU:
         {
-            start_bt.Draw();
-            apple_bt.Draw();
+            data->menu.start_bt.Draw();
+            data->menu.apple_bt.Draw();
             break;
         }
         case ARENA_SETTING:

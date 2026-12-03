@@ -16,7 +16,7 @@ void FlowUpdate(Data* data)
     switch (data -> flow.state)
     {
         case MAIN_MENU:
-            if (apple_bt.IsClicked())
+            if (data->menu.apple_bt.IsClicked())
             {
                 if(data->flow.mode == NORMAL)
                 {
@@ -29,7 +29,7 @@ void FlowUpdate(Data* data)
                     TraceLog(LOG_INFO, "GameMode: Normal");
                 }
             }
-            if (start_bt.IsClicked())
+            if (data->menu.start_bt.IsClicked())
             {
                 if(data->flow.mode == NORMAL)
                 {

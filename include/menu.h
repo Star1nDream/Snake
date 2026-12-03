@@ -2,8 +2,16 @@
 #include "button.h"
 #define GRID 24
 
-extern RecButton start_bt, ArnSt_bt;
-extern CirButton apple_bt;
+
+struct MenuData
+{
+    RecButton start_bt, ArnSt_bt;
+    CirButton apple_bt;
+    int arenaWidth = 10;
+    int arenaHeight = 10;
+    bool draggingWidth = false;
+    bool draggingHeight = false;
+};
 
 void UIInnit();
 

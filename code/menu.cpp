@@ -1,54 +1,42 @@
 #include "raylib.h"
 #include "menu.h"
-#include "RSCManager.h"
+#include "data.h"
 #include <math.h>
 #include "color.h"
 #include "button.h"
 
 //buttonsssss
-RecButton start_bt, ArnSt_bt;
-CirButton apple_bt;
+/*RecButton start_bt, ArnSt_bt;
+CirButton apple_bt;*/
 
-void UIInnit()
+void UIInnit(Data* data)
 {
-    start_bt = RecButton(
+    data->menu.start_bt = RecButton(
         { 360, 400, 240, 72 },
-        start_img[0],
-        start_img[1]
+        data->rsc.start_img[0],
+        data->rsc.start_img[1]
     );
-    ArnSt_bt = RecButton(
+    data->menu.ArnSt_bt = RecButton(
         { 360, 400, 240, 72 },
-        start_img[0],
-        start_img[1]
+        data->rsc.start_img[0],
+        data->rsc.start_img[1]
     );
-    apple_bt = CirButton(
+    data->menu.apple_bt = CirButton(
         {480, 270},
         50,
-        apple_big_img,
-        apple_big_img
+        data->rsc.apple_big_img,
+        data->rsc.apple_big_img
     );
 }
 
 
-
-//arena setting
-static int arenaWidth = 10;
-static int arenaHeight = 10;
-
-static Rectangle widthSlider = { 350, 260, 260, 12 };
-static Rectangle heightSlider = { 350, 340, 260, 12 };
-static Rectangle confirmButton = { 360, 400, 240, 72 };
-
-static bool draggingWidth = false;
-static bool draggingHeight = false;
-
-int GetArenaWidth()
+int GetArenaWidth(MenuData* menu)
 {
-    return arenaWidth;
+    return menu->arenaWidth;
 }
-int GetArenaHeight()
+int GetArenaHeight(MenuData* menu)
 {
-    return arenaHeight;
+    return menu->arenaHeight;
 }
 
 static void UpdateSlider( //obj for slider (kind of)
@@ -86,26 +74,27 @@ static void UpdateSlider( //obj for slider (kind of)
     }
 }
 
-bool ArenaSetupUpdate()
+bool ArenaSetupUpdate(MenuData* menu)
 {
-    UpdateSlider(widthSlider, arenaWidth, draggingWidth);
-    UpdateSlider(heightSlider, arenaHeight, draggingHeight);
+    UpdateSlider({ 350, 260, 260, 12 }, menu->arenaWidth, menu->draggingWidth); //width slider
+    UpdateSlider({ 350, 340, 260, 12 }, menu->arenaHeight, menu->draggingHeight); //height slider
 
-    return ArnSt_bt.IsClicked();
+    return menu->ArnSt_bt.IsClicked();
 }
 
 static void DrawSlider
 (
     Rectangle bounds,
     int value,
-    const char* label
+    const char* label,
+    RscData* rsc
 )
 {
     float ratio = (value - 5) / 15.0f;
     float knobX = bounds.x + ratio * bounds.width;
 
     DrawTextEx( // option title
-        pixeloid,
+        rsc->pixeloid,
         label, 
         {bounds.x, bounds.y - 35}, 
         20, 
@@ -122,7 +111,7 @@ static void DrawSlider
     );
 
     DrawTextEx( // w&h number
-        pixeloid,
+        rsc->pixeloid,
         TextFormat("%d", value),
         {bounds.x + bounds.width-20,
         bounds.y - 35},
@@ -132,13 +121,13 @@ static void DrawSlider
     );
 }
 
-void ArenaSetupDraw()
+void ArenaSetupDraw(Data* data)
 {
     // Interface background
     DrawRectangle(250, 120, 460, 400, Grey[1]); //background
     DrawRectangleLinesEx({250, 120, 460, 400}, 2, Grey[3]); // outline
     DrawTextEx( //title
-        pixeloid,
+        data->rsc.pixeloid,
         "ARENA CONFIGURATION",
         { 340, 155 },
         28,
@@ -146,9 +135,9 @@ void ArenaSetupDraw()
         Grey[5]
     );
 
-    DrawSlider(widthSlider, arenaWidth, "Width");
-    DrawSlider(heightSlider, arenaHeight, "Height");
-    ArnSt_bt.Draw();
+    DrawSlider({ 350, 260, 260, 12 }, data->menu.arenaWidth, "Width", &data->rsc); // width slider
+    DrawSlider({ 350, 340, 260, 12 }, data->menu.arenaHeight, "Height", &data->rsc); //height slider
+    data->menu.ArnSt_bt.Draw();
 }
 
 //in game overlaty
