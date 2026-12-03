@@ -4,6 +4,9 @@
 #include "map.h"
 #include "RSCManager.h"
 #include "menu.h"
+#include "snake.h"
+
+#define GRID 24
 
 struct Data
 {
@@ -11,4 +14,5 @@ struct Data
     MapData map;
     RscData rsc;
     MenuData menu;
+    SnakeData snake;
 };

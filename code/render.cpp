@@ -17,14 +17,14 @@ void Render(Data* data)
         }
         case ARENA_SETTING:
         {
-            ArenaSetupDraw();
+            ArenaSetupDraw(data);
             break;
         }
         case PLAYING:
         {
             MapDraw(&data->map);
             OverlayDraw();
-            SnakeDraw();
+            SnakeDraw(data);
             break;
         }
 

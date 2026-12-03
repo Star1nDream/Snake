@@ -37,22 +37,24 @@ void FlowUpdate(Data* data)
                 }
                 else
                 {
+                    SnakeSetup(data);
                     data->flow.state = PLAYING;
                 }
             }
             break;
         case ARENA_SETTING:
         {
-            if (ArenaSetupUpdate())
+            if (ArenaSetupUpdate(&data->menu))
             {
-                MapInnit(&data->map);
+                MapInnit(data);
+                SnakeSetup(data);
                 data->flow.state = PLAYING;
             }
             break;
         }
         case PLAYING:
-            SnakeInput();
-            SnakeLogic();
+            SnakeInput(&data->snake);
+            SnakeLogic(data);
             break;
 
         case PAUSED:

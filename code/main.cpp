@@ -30,8 +30,7 @@ int main()
 
     //lovely innit
     FlowInit(&data.flow);
-    UIInnit();
-    SnakeSetup();
+    UIInnit(&data);
 
     // main game loop
     while (!WindowShouldClose())
