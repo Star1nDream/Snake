@@ -17,6 +17,7 @@ add_executable(snake #as a variable/ group name
     code/flow.cpp
     code/map.cpp
     code/button.cpp
+    code/snake.cpp
     #add other cpp for main game
     )
 target_link_libraries(snake PRIVATE raylib)
