@@ -2,6 +2,7 @@
 #include "menu.h"
 #include "map.h"
 #include "snake.h"
+#include "data.h"
 
 
 void FlowInit(FlowData* flow)
@@ -10,33 +11,33 @@ void FlowInit(FlowData* flow)
     flow ->state = MAIN_MENU;
 }
 
-void FlowUpdate(FlowData* flow, MapData* map)
+void FlowUpdate(Data* data)
 {
-    switch (flow -> state)
+    switch (data -> flow.state)
     {
         case MAIN_MENU:
             if (apple_bt.IsClicked())
             {
-                if(flow->mode == NORMAL)
+                if(data->flow.mode == NORMAL)
                 {
-                    flow->mode = HARD;
+                    data->flow.mode = HARD;
                     TraceLog(LOG_INFO, "GameMode: Hard");
                 }
                 else
                 {
-                    flow->mode = NORMAL;
+                    data->flow.mode = NORMAL;
                     TraceLog(LOG_INFO, "GameMode: Normal");
                 }
             }
             if (start_bt.IsClicked())
             {
-                if(flow->mode == NORMAL)
+                if(data->flow.mode == NORMAL)
                 {
-                    flow->state = ARENA_SETTING;
+                    data->flow.state = ARENA_SETTING;
                 }
                 else
                 {
-                    flow->state = PLAYING;
+                    data->flow.state = PLAYING;
                 }
             }
             break;
@@ -44,8 +45,8 @@ void FlowUpdate(FlowData* flow, MapData* map)
         {
             if (ArenaSetupUpdate())
             {
-                MapInnit(map);
-                flow->state = PLAYING;
+                MapInnit(&data->map);
+                data->flow.state = PLAYING;
             }
             break;
         }

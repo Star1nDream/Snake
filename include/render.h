@@ -1,3 +1,3 @@
 #pragma once
 
-void Render(FlowData* flow, MapData* map);
+void Render(Data* data);

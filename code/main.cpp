@@ -7,6 +7,7 @@
 #include "render.h"
 #include "snake.h"
 #include "map.h"
+#include "data.h"
 
 
 int main()
@@ -17,9 +18,8 @@ int main()
     InitWindow(screen_w, screen_h, "Snake");
     SetTargetFPS(60);
 
-    //cant use global variables in sub files so here comes the long @$$ declaration
-    FlowData flow;
-    MapData map;
+    //declaration
+    Data data;
 
     //Load
     if(Load())
@@ -29,18 +29,18 @@ int main()
     SetWindowIcon(icon);
 
     //lovely innit
-    FlowInit(&flow);
+    FlowInit(&data.flow);
     UIInnit();
     SnakeSetup();
 
     // main game loop
     while (!WindowShouldClose())
     {
-        FlowUpdate(&flow, &map);
+        FlowUpdate(&data);
 
         BeginDrawing();
         ClearBackground(Grey[0]);
-        Render(&flow, &map);
+        Render(&data);
 
         EndDrawing();
     }

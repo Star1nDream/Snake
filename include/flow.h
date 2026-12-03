@@ -1,6 +1,5 @@
 #pragma once
-
-#include "map.h"
+#include "data.h"
 
 enum GameState
 {
@@ -25,6 +24,6 @@ struct FlowData
 
 
 void FlowInit(FlowData* flow);
-void FlowUpdate(FlowData* flow, MapData* map);
+void FlowUpdate(Data* data);
 GameState GetGameState(FlowData* flow);
 GameMode GetGamemode(FlowData* flow);
