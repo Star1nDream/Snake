@@ -3,13 +3,11 @@
 #include "data.h"
 #include "color.h"
 
-/*static int w=20;
-static int h=20;*/ 
 
 void MapInnit(Data* data)
 {
-    data->map.w = GetArenaWidth(&data->menu);
-    data->map.h = GetArenaHeight(&data->menu);
+    data->map.w = data->menu.W_sl.GetValue();
+    data->map.h = data->menu.H_sl.GetValue();
 }
 
 void MapDraw(MapData* map)//if later change reso ->variable-fy 480 and 270 and GRID prob
@@ -28,5 +26,5 @@ void MapDraw(MapData* map)//if later change reso ->variable-fy 480 and 270 and G
     DrawRectangle(map->map_x-2, map->map_y, 4, GRID*map->h, Grey[2]);
     DrawRectangle(map->map_x+GRID*map->w-2, map->map_y, 4, GRID*map->h, Grey[2]);
     DrawRectangle(map->map_x-2, map->map_y, GRID*map->w+4, 4, Grey[2]);
-    DrawRectangle(map->map_x-2, map->map_y+GRID*map->h/-2, GRID*map->w+4, 4, Grey[2]);
+    DrawRectangle(map->map_x-2, map->map_y+GRID*map->h-2, GRID*map->w+4, 4, Grey[2]);
 }

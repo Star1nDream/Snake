@@ -1,5 +1,9 @@
 #include "Button.h"
+#include <math.h>
+#include <raylib.h>
 
+
+// RecButton//////////////////////////////////////////////////////////////////////////////////////////////
 RecButton::RecButton( //surprise! it's OOP
     Rectangle bounds, //somehow still learning class in big '26
     Texture2D normal,
@@ -24,7 +28,7 @@ void RecButton::Draw()
         bounds.x,
         bounds.y,
         WHITE
-    );
+    ); 
 }
 bool RecButton::IsClicked()
 {
@@ -32,7 +36,7 @@ bool RecButton::IsClicked()
     return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
-
+// CirButton//////////////////////////////////////////////////////////////////////////////////////////////
 CirButton::CirButton(
     Vector2 center,
     float radius,
@@ -73,3 +77,4 @@ bool CirButton::IsClicked()
     this -> IsHovered();
     return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
+

@@ -5,12 +5,6 @@
 
 using namespace std;
 
-// 遊戲狀態變數
-/*bool gameOver = false;
-Direction dir = UP;
-Direction nextDir = UP;
-vector<Point> snake;*/
-
 
 
 // 初始化蛇的位置（mapSize 請傳入格子數：10、15 或 20）
@@ -24,8 +18,8 @@ void SnakeSetup(Data* data)
     data->snake.snake.clear();
 
     // 在地圖中央初始化 5 節身體（頭朝上、身體往下）
-    int startX = data->menu.arenaWidth / 2;
-    int startY = data->menu.arenaHeight/ 2+1;
+    int startX = data->menu.W_sl.GetValue() / 2;
+    int startY = data->menu.H_sl.GetValue()/ 2+1;
     for (int i = 0; i < 5; i++)
     {
         data->snake.snake.push_back({startX, startY-(i==0)});
@@ -67,8 +61,8 @@ void SnakeLogic(Data* data)
     }
 
     // 2. 撞牆判定
-    if (nextHead.x < 0 || nextHead.x >= data->menu.arenaWidth ||
-        nextHead.y < 0 || nextHead.y >= data->menu.arenaHeight)
+    if (nextHead.x < 0 || nextHead.x >= data->menu.W_sl.GetValue() ||
+        nextHead.y < 0 || nextHead.y >= data->menu.H_sl.GetValue())
     {
         data->snake.gameOver = true;
         return;
@@ -92,13 +86,7 @@ void SnakeLogic(Data* data)
 // 繪製蛇身
 void SnakeDraw(Data* data)
 {
-    /*int cell = map::CELL_SIZE;
-    int mapPixelSize = currentMapSize * cell;
-
-    // 計算地圖左上角像素基準點（假設地圖置中）
-    int originX = (screenWidth - mapPixelSize) / 2;
-    int originY = (screenHeight - mapPixelSize) / 2;*/
-
+   
     for (size_t i = 0; i < data->snake.snake.size(); i++)
     {
         int px = data->map.map_x + data->snake.snake[i].x * GRID + 1;

@@ -1,6 +1,6 @@
 #pragma once
 #include "button.h"
-//#define GRID 24
+#include "slider.h"
 
 struct Data;
 
@@ -8,16 +8,12 @@ struct MenuData
 {
     RecButton start_bt, ArnSt_bt;
     CirButton apple_bt;
-    int arenaWidth = 10;
-    int arenaHeight = 10;
-    bool draggingWidth = false;
-    bool draggingHeight = false;
+    Slider W_sl, H_sl;
+    RecButton quit_bt, resume_bt;
+
 };
 
 void UIInnit(Data* data);
-
-int GetArenaWidth(MenuData* menu);
-int GetArenaHeight(MenuData* menu);
 
 bool ArenaSetupUpdate(MenuData* menu);
 void ArenaSetupDraw(Data* data);

@@ -1,4 +1,17 @@
 
+26/12/3 --Aster
+wow crazy
+merged with Sunya's snake.cpp
+got mess up by branches for a while 
+found out global variables are forbidden
+complete massive rework
+but we did it
+also fixed some integrative issue
+and the snake is vrooooming
+and OOP'd the slider
+next is render the snake with the image\
+Over and out, for now.
+
 26/12/02 --Aster
 added the in game overlay ouline for status and boss panel 
 added apple img
