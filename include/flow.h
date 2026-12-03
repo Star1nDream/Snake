@@ -1,5 +1,7 @@
 #pragma once
-#include "data.h"
+//#include "data.h"
+
+struct Data;
 
 enum GameState
 {

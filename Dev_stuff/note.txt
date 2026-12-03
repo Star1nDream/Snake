@@ -7,3 +7,7 @@ ctrl+click to view the source and it kinda helps, to know what to put and relate
 
 Be brave
 Try and find out
+
+
+. obj
+-> pointer

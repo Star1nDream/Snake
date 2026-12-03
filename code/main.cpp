@@ -22,11 +22,11 @@ int main()
     Data data;
 
     //Load
-    if(Load())
+    if(Load(&data.rsc))
     {
         return 1;
     }
-    SetWindowIcon(icon);
+    SetWindowIcon(data.rsc.icon);
 
     //lovely innit
     FlowInit(&data.flow);
@@ -46,7 +46,7 @@ int main()
     }
 
     // unload
-    Unload();
+    Unload(&data.rsc);
 
     CloseWindow();
 

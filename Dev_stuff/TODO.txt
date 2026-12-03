@@ -4,7 +4,7 @@ main =========
 map ////////
 menu
 render ======
-RSCManager
+RSCManager ////////
 
 snake
 

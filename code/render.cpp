@@ -3,6 +3,7 @@
 #include "map.h"
 #include "raylib.h"
 #include "snake.h"
+#include "data.h"
 
 void Render(Data* data)
 {
