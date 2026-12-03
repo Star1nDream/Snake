@@ -1,6 +1,7 @@
 #include "flow.h"
 #include "menu.h"
 #include "map.h"
+#include "snake.h"
 
 static GameState state = MAIN_MENU;
 static GameMode mode = NORMAL;
@@ -50,7 +51,8 @@ void FlowUpdate()
             }
         }
         case PLAYING:
-            // Gameplay update
+            SnakeInput();
+            SnakeLogic();
             break;
 
         case PAUSED:

@@ -2,6 +2,7 @@
 #include "flow.h"
 #include "map.h"
 #include "raylib.h"
+#include "snake.h"
 
 void Render()
 {
@@ -22,6 +23,7 @@ void Render()
         {
             MapDraw();
             OverlayDraw();
+            SnakeDraw();
             break;
         }
 

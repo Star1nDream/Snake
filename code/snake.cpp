@@ -3,15 +3,12 @@
 #include "color.h"
 #include "map.h"
 #include <vector>
+#include <snake.h>
 
 using namespace std;
 
 // 格子座標結構（範圍為 x: 0 ~ w-1, y: 0 ~ h-1）
-struct Point {
-    int x, y;
-};
-
-enum Direction { UP, DOWN, LEFT, RIGHT };
+//moved to header file
 
 // 遊戲狀態變數
 bool gameOver = false;
@@ -130,7 +127,7 @@ void SnakeDraw()
 }
 
 // 主程式整合範例（如果你已經有 main.cpp 負責切換選單，只需把裡面呼叫順序接進遊戲狀態即可）
-int main()
+/*int main()
 {
     InitWindow(960, 540, "Snake Game");
     SetTargetFPS(60);
@@ -147,7 +144,7 @@ int main()
         }
         else if (IsKeyPressed(KEY_R))
         {
-            SnakeSetup(); // 死掉後按 R 鍵重新開始
+            SnakeSetup(); // 死掉後按 R 鍵重新開始 //integrate into logic later
         }
 
         // 2. 開始繪製畫面
@@ -167,4 +164,4 @@ int main()
 
     CloseWindow();
     return 0;
-}
+}*/

@@ -5,6 +5,7 @@
 #include "menu.h"
 #include "flow.h"
 #include "render.h"
+#include "snake.h"
 
 
 int main()
@@ -25,6 +26,7 @@ int main()
     //lovely innit
     FlowInit();
     UIInnit();
+    SnakeSetup();
 
     // main game loop
     while (!WindowShouldClose())
