@@ -15,6 +15,14 @@ enum GameMode
     HARD
 };
 
-void FlowInit();
-void FlowUpdate();
-GameState GetGameState();
+struct FlowData
+{
+    GameState state;
+    GameMode mode;
+};
+
+
+void FlowInit(FlowData* flow);
+void FlowUpdate(FlowData* flow);
+GameState GetGameState(FlowData* flow);
+GameMode GetGamemode(FlowData* flow);

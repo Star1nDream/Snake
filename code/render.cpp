@@ -4,9 +4,9 @@
 #include "raylib.h"
 #include "snake.h"
 
-void Render()
+void Render(FlowData* flow)
 {
-    switch (GetGameState())
+    switch (GetGameState(flow))
     {
         case MAIN_MENU:
         {

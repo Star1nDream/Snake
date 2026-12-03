@@ -16,6 +16,9 @@ int main()
     InitWindow(screen_w, screen_h, "Snake");
     SetTargetFPS(60);
 
+    //cant use global variables in sub files so here comes the long @$$ declaration
+    FlowData flow;
+
     //Load
     if(Load())
     {
@@ -24,18 +27,18 @@ int main()
     SetWindowIcon(icon);
 
     //lovely innit
-    FlowInit();
+    FlowInit(&flow);
     UIInnit();
     SnakeSetup();
 
     // main game loop
     while (!WindowShouldClose())
     {
-        FlowUpdate();
+        FlowUpdate(&flow);
 
         BeginDrawing();
         ClearBackground(Grey[0]);
-        Render();
+        Render(&flow);
 
         EndDrawing();
     }
