@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include "raylib.h"
 
 struct Data;
 
@@ -23,4 +24,7 @@ struct SnakeData
 void SnakeSetup(Data* data);
 void SnakeInput(SnakeData* snake);
 void SnakeLogic(Data* data);
+bool GetGameOver(SnakeData* snake);
+
+Texture2D SnakeTextureDecide(int t, Data* data);
 void SnakeDraw(Data* data);

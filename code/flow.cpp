@@ -55,6 +55,11 @@ void FlowUpdate(Data* data)
         case PLAYING:
             SnakeInput(&data->snake);
             SnakeLogic(data);
+            if(GetGameOver(&data->snake)==true)
+            {
+                //TraceLog(LOG_INFO, "DEAD");
+                data->flow.state = GAME_OVER;
+            }
             break;
 
         case PAUSED:
@@ -62,7 +67,7 @@ void FlowUpdate(Data* data)
             break;
 
         case GAME_OVER:
-            // Game over interaction
+            
             break;
     }
 }

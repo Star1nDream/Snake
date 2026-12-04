@@ -2,6 +2,8 @@
 #include "menu.h"
 #include "map.h"
 #include "data.h"
+#include "RSCManager.h"
+#include "color.h"
 
 using namespace std;
 
@@ -65,6 +67,7 @@ void SnakeLogic(Data* data)
         nextHead.y < 0 || nextHead.y >= data->menu.H_sl.GetValue())
     {
         data->snake.gameOver = true;
+        //TraceLog(LOG_INFO, "bonk");
         return;
     }
 
@@ -74,6 +77,7 @@ void SnakeLogic(Data* data)
         if (data->snake.snake[i].x == nextHead.x && data->snake.snake[i].y == nextHead.y)
         {
             data->snake.gameOver = true;
+            //TraceLog(LOG_INFO, "bweh");
             return;
         }
     }
@@ -83,16 +87,51 @@ void SnakeLogic(Data* data)
     data->snake.snake.pop_back();
 }
 
+bool GetGameOver(SnakeData* snake)
+{
+    return snake->gameOver;
+}
+
 // 繪製蛇身
+
+Texture2D SnakeTextureDecide(int t, Data* data)
+{
+    if(t==0)
+    {
+        return data->rsc.snake_head;
+    }    
+    else if(t==data->snake.snake.size()-1)
+    {
+        return data->rsc.snake_tail;
+    }
+    Point v,u;
+    v.x=data->snake.snake[t-1].x-data->snake.snake[t].x;
+    v.y=data->snake.snake[t-1].y-data->snake.snake[t].y;
+    u.x=data->snake.snake[t].x-data->snake.snake[t+1].x;
+    u.y=data->snake.snake[t].y-data->snake.snake[t+1].y;
+    int cross = v.x*u.y - u.x*v.y;
+    if(cross > 0)
+    {
+        return data->rsc.snake_turn_left;
+    }
+    else if(cross <0)
+    {
+        return data->rsc.snake_turn_right;
+    }
+    else
+    {
+        return data->rsc.snake_body;
+    }
+}
+
 void SnakeDraw(Data* data)
 {
-   
+    float px, py;
     for (size_t i = 0; i < data->snake.snake.size(); i++)
     {
-        int px = data->map.map_x + data->snake.snake[i].x * GRID + 1;
-        int py = data->map.map_y + data->snake.snake[i].y * GRID + 1;
+        px = data->map.map_x + data->snake.snake[i].x * GRID;
+        py = data->map.map_y + data->snake.snake[i].y * GRID;
 
-        Color partColor = (i == 0) ? DARKGREEN : GREEN;
-        DrawRectangle(px, py, GRID - 2, GRID - 2, partColor);
+        DrawTextureEx(SnakeTextureDecide((int)i, data), {px, py}, 0.0, 1.0, WHITE);
     }
 }

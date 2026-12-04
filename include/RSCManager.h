@@ -9,6 +9,7 @@ struct RscData
     Texture2D snake_head;
     Texture2D snake_body;
     Texture2D snake_tail;
+    Texture2D snake_turn_left, snake_turn_right;
     Texture2D start_img[2];
     Texture2D apple_big_img;
     Texture2D apple;
