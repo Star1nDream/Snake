@@ -63,8 +63,8 @@ void SnakeLogic(Data* data)
     }
 
     // 2. 撞牆判定
-    if (nextHead.x < 0 || nextHead.x >= data->menu.W_sl.GetValue() ||
-        nextHead.y < 0 || nextHead.y >= data->menu.H_sl.GetValue())
+    if (nextHead.x < 0 || nextHead.x >= data->map.w ||
+        nextHead.y < 0 || nextHead.y >= data->map.h)
     {
         data->snake.gameOver = true;
         //TraceLog(LOG_INFO, "bonk");
@@ -223,7 +223,7 @@ float SnakeTurnDecide(int t, SnakeData* snake)
 void SnakeDraw(Data* data)
 {
     float px, py;
-    for (size_t i = 0; i < data->snake.snake.size(); i++)
+    for (int i = data->snake.snake.size()-1; i >=0 ; i--)
     {
         px = data->map.map_x + data->snake.snake[i].x * GRID;
         py = data->map.map_y + data->snake.snake[i].y * GRID;

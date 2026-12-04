@@ -4,8 +4,8 @@ struct Data;
 
 struct MapData
 {
-    int w;
-    int h;
+    int w=20;
+    int h=20;
     int map_x;
     int map_y;
 };

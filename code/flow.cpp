@@ -57,8 +57,8 @@ void FlowUpdate(Data* data)
             SnakeLogic(data);
             if(GetGameOver(&data->snake)==true)
             {
-                //TraceLog(LOG_INFO, "DEAD");
-                //data->flow.state = GAME_OVER;
+                TraceLog(LOG_INFO, "DEAD");
+                data->flow.state = GAME_OVER;
             }
             break;
 
