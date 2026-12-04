@@ -53,6 +53,8 @@ int Load(RscData* rsc)
     l*=LoadAndCheck(&rsc->apple, IMG_DIR "/food/apple.png");
     rsc->icon =LoadImage(IMG_DIR "/food/apple.png");
 
+    rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");
+
     rsc->pixeloid = LoadFont(FONT_DIR "/pixeloid_sans/PixeloidSans.ttf");
     l*=rsc->pixeloid.texture.id;
     
@@ -80,5 +82,8 @@ void Unload(RscData* rsc)
     UnloadTexture(rsc->apple_big_img);
     UnloadTexture(rsc->apple);
     UnloadImage(rsc->icon);
+
+    UnloadMusicStream(rsc->bgm_1);
+
     UnloadFont(rsc->pixeloid);
 }

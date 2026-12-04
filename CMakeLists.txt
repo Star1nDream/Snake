@@ -25,6 +25,7 @@ target_link_libraries(snake PRIVATE raylib)
 target_include_directories(snake PRIVATE include)
 target_compile_definitions(snake PRIVATE 
     IMG_DIR="${CMAKE_CURRENT_SOURCE_DIR}/resource/img"
+    ADO_DIR="${CMAKE_CURRENT_SOURCE_DIR}/resource/audio"
     FONT_DIR="${CMAKE_CURRENT_SOURCE_DIR}/resource/font"
     )
 

@@ -17,6 +17,7 @@ int main()
     float screen_h = 540;
     InitWindow(screen_w, screen_h, "Snake");
     SetTargetFPS(60);
+    InitAudioDevice();
 
     //declaration
     Data data;
@@ -31,11 +32,12 @@ int main()
     //lovely innit
     FlowInit(&data.flow);
     UIInnit(&data);
-
+    MusicInnit(&data.rsc);
     // main game loop
     while (!WindowShouldClose())
     {
         FlowUpdate(&data);
+        MusicUpdate(&data);
 
         BeginDrawing();
         ClearBackground(Grey[0]);
@@ -47,6 +49,7 @@ int main()
     // unload
     Unload(&data.rsc);
 
+    CloseAudioDevice();
     CloseWindow();
 
     return 0;

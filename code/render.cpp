@@ -30,3 +30,13 @@ void Render(Data* data)
 
     }
 }
+
+void MusicInnit(RscData *rsc)
+{
+    PlayMusicStream(rsc->bgm_1);
+}
+
+void MusicUpdate(Data* data)
+{
+    UpdateMusicStream(data->rsc.bgm_1);
+}

@@ -15,6 +15,8 @@ struct RscData
     Texture2D apple;
     Image icon; 
 
+    Music bgm_1;
+
     Font pixeloid;
 };
 
