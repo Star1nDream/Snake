@@ -41,6 +41,11 @@ void FlowUpdate(Data* data)
                     data->flow.state = PLAYING;
                 }
             }
+            if (data->menu.set_bt.IsClicked())
+            {
+                data->flow.past_state= data->flow.state;
+                data->flow.state = PAUSED ;
+            }
             break;
         case ARENA_SETTING:
         {
@@ -49,6 +54,11 @@ void FlowUpdate(Data* data)
                 MapInnit(data);
                 SnakeSetup(data);
                 data->flow.state = PLAYING;
+            }
+            if (data->menu.set_bt.IsClicked())
+            {
+                data->flow.past_state= data->flow.state;
+                data->flow.state = PAUSED ;
             }
             break;
         }
@@ -60,10 +70,23 @@ void FlowUpdate(Data* data)
                 TraceLog(LOG_INFO, "DEAD");
                 data->flow.state = GAME_OVER;
             }
+            if (data->menu.set_bt.IsClicked())
+            {
+                data->flow.past_state= data->flow.state;
+                data->flow.state = PAUSED ;
+            }
             break;
 
         case PAUSED:
-            // Pause menu update
+            VolumeInput(data);
+            if(Quit(&data->menu))
+            {
+                CloseWindow();
+            }
+            if(Resume(&data->menu))
+            {
+                data->flow.state = data->flow.past_state;
+            }
             break;
 
         case GAME_OVER:

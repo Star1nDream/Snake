@@ -33,6 +33,7 @@ int main()
     FlowInit(&data.flow);
     UIInnit(&data);
     MusicInnit(&data.rsc);
+    
     // main game loop
     while (!WindowShouldClose())
     {

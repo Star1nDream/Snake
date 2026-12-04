@@ -10,10 +10,17 @@ struct MenuData
     CirButton apple_bt;
     Slider W_sl, H_sl;
     RecButton quit_bt, resume_bt;
+    Slider bgm_sl, sfx_sl;
+    CirButton set_bt;
 
 };
 
 void UIInnit(Data* data);
+
+void VolumeInput(Data* data);
+bool Quit(MenuData* menu);
+bool Resume(MenuData* menu);
+void SetDraw(Data* data);
 
 bool ArenaSetupUpdate(MenuData* menu);
 void ArenaSetupDraw(Data* data);

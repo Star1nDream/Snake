@@ -13,18 +13,26 @@ void Render(Data* data)
         {
             data->menu.start_bt.Draw();
             data->menu.apple_bt.Draw();
+            data->menu.set_bt.Draw();
             break;
         }
         case ARENA_SETTING:
         {
+            data->menu.set_bt.Draw();
             ArenaSetupDraw(data);
             break;
         }
         case PLAYING:
         {
+            data->menu.set_bt.Draw();
             MapDraw(&data->map);
             OverlayDraw();
             SnakeDraw(data);
+            break;
+        }
+        case PAUSED:
+        {
+            SetDraw(data);
             break;
         }
 

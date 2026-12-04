@@ -48,9 +48,12 @@ int Load(RscData* rsc)
     for(int i=0;i<2;i++)
     {
         l*=LoadAndCheck(&rsc->start_img[i], TextFormat(IMG_DIR "/ui/start_%d.png",i));
+        l*=LoadAndCheck(&rsc->quit_img[i], TextFormat(IMG_DIR "/ui/quit_%d.png",i));
+        l*=LoadAndCheck(&rsc->resume_img[i], TextFormat(IMG_DIR "/ui/resume_%d.png",i));
     }
     l*=LoadAndCheck(&rsc->apple_big_img, IMG_DIR "/ui/apple_big.png");
     l*=LoadAndCheck(&rsc->apple, IMG_DIR "/food/apple.png");
+    l*=LoadAndCheck(&rsc->set, IMG_DIR "/ui/gear.png");
     rsc->icon =LoadImage(IMG_DIR "/food/apple.png");
 
     rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");
@@ -79,8 +82,17 @@ void Unload(RscData* rsc)
     {
         UnloadTexture(texture);
     }
+    for (Texture2D texture : rsc->quit_img)
+    {
+        UnloadTexture(texture);
+    }
+    for (Texture2D texture : rsc->resume_img)
+    {
+        UnloadTexture(texture);
+    }
     UnloadTexture(rsc->apple_big_img);
     UnloadTexture(rsc->apple);
+    UnloadTexture(rsc->set);
     UnloadImage(rsc->icon);
 
     UnloadMusicStream(rsc->bgm_1);

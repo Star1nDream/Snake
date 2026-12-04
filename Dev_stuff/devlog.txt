@@ -3,6 +3,9 @@
 snake is running with the image!
 didnt expect to use cross here
 animation turned out better than I expected
+=1636=
+added paused menu
+redrew buttons
 Over and out, for now.
 
 26/12/3 --Aster

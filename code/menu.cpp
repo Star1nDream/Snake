@@ -43,18 +43,75 @@ void UIInnit(Data* data)
         10
     );
 
+    data->menu.set_bt = CirButton(
+        {35, 35},
+        15,
+        data->rsc.set,
+        data->rsc.set
+    );
     data->menu.quit_bt = RecButton(
-        { 100, 400, 240, 72 },
-        data->rsc.start_img[0],
-        data->rsc.start_img[1]
+        { 220, 400, 240, 72 },
+        data->rsc.quit_img[0],
+        data->rsc.quit_img[1]
     );
     data->menu.resume_bt = RecButton(
-        { 520, 400, 240, 72 },
-        data->rsc.start_img[0],
-        data->rsc.start_img[1]
+        { 490, 400, 240, 72 },
+        data->rsc.resume_img[0],
+        data->rsc.resume_img[1]
+    );
+    data->menu.bgm_sl = Slider(
+        { 350, 260, 260, 12 },
+        "Music",
+        data->rsc.pixeloid,
+        0,
+        100,
+        100
+    );
+    data->menu.sfx_sl = Slider(
+        { 350, 340, 260, 12 },
+        "Effect",
+        data->rsc.pixeloid,
+        0,
+        100,
+        100
     );
 }
 
+void VolumeInput(Data* data)
+{
+    data->menu.bgm_sl.Update();
+    data->menu.sfx_sl.Update();
+
+    SetMusicVolume(data->rsc.bgm_1, data->menu.bgm_sl.GetValue()*0.01);//mod into playlist type when I import more files
+    //SetSoundVolume(, data->menu.sfx_sl.GetValue()*0.01);
+}
+bool Quit(MenuData* menu)
+{
+    return menu->quit_bt.IsClicked();
+}
+bool Resume(MenuData* menu)
+{
+    return menu->resume_bt.IsClicked();
+}
+
+void SetDraw(Data* data)
+{
+    DrawRectangle(190, 120, 575, 400, Grey[1]); //background
+    DrawRectangleLinesEx({190, 120, 575, 400}, 2, Grey[3]); // outline
+    DrawTextEx( //title
+        data->rsc.pixeloid,
+        "SETTING",
+        { 425, 155 },
+        28,
+        1,
+        Grey[5]
+    );
+
+    data->menu.bgm_sl.Draw();
+    data->menu.sfx_sl.Draw();
+    data->menu.quit_bt.Draw();
+    data->menu.resume_bt.Draw();
+}
 
 //arena setting panel
 bool ArenaSetupUpdate(MenuData* menu)

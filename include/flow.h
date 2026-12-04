@@ -22,6 +22,7 @@ struct FlowData
 {
     GameState state;
     GameMode mode;
+    GameState past_state;
 };
 
 
