@@ -124,6 +124,102 @@ Texture2D SnakeTextureDecide(int t, Data* data)
     }
 }
 
+float SnakeTurnDecide(int t, SnakeData* snake)
+{
+    if(t==0)
+    {
+        if(snake->dir == UP)
+        {
+            return 0;
+        }
+        else if(snake->dir == RIGHT)
+        {
+            return 90;
+        }
+        else if(snake->dir == DOWN)
+        {
+            return 180;
+        }
+        else if(snake->dir == LEFT)
+        {
+            return 270;
+        }
+    }
+    else if(t==snake->snake.size()-1)
+    {
+        Point u;
+        u.x=snake->snake[t-1].x-snake->snake[t].x;
+        u.y=snake->snake[t-1].y-snake->snake[t].y;
+        if(u.y<0)
+        {
+            return 0;
+        }
+        else if(u.x>0)
+        {
+            return 90;
+        }
+        else if(u.y>0)
+        {
+            return 180;
+        }
+        else if(u.x<0)
+        {
+            return 270;
+        }
+    }
+    else
+    {
+        Point v;
+        v.x=snake->snake[t-1].x-snake->snake[t+1].x;
+        v.y=snake->snake[t-1].y-snake->snake[t+1].y;
+        if(v.x==0 || v.y==0)
+        {
+            if(v.y<0)
+            {
+                return 0;
+            }
+            else if(v.y>0)
+            {
+                return 180;
+            }
+            else if(v.x>0)
+            {
+                return 90;
+            }
+            else if(v.x<0)
+            {
+                return 270;
+            }
+        }
+        else
+        {
+            if(v.y<0)
+            {
+                if(v.x>0)
+                {
+                    return 0;
+                }
+                else
+                {
+                    return 270;
+                }
+            }
+            else if(v.y>0)
+            {
+                if(v.x>0)
+                {
+                    return 90;
+                }
+                else
+                {
+                    return 180;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 void SnakeDraw(Data* data)
 {
     float px, py;
@@ -131,7 +227,12 @@ void SnakeDraw(Data* data)
     {
         px = data->map.map_x + data->snake.snake[i].x * GRID;
         py = data->map.map_y + data->snake.snake[i].y * GRID;
-
-        DrawTextureEx(SnakeTextureDecide((int)i, data), {px, py}, 0.0, 1.0, WHITE);
+        //DrawRectangle(px+1, py+1 ,GRID-2, GRID-2, Yellow[0]);
+        DrawTexturePro(SnakeTextureDecide((int)i, data),
+                    {0, 0, GRID, GRID},
+                    {px+GRID/2, py+GRID/2, GRID, GRID},
+                    {GRID/2, GRID/2},
+                SnakeTurnDecide((int)i, &data->snake),
+                WHITE);
     }
 }

@@ -27,4 +27,5 @@ void SnakeLogic(Data* data);
 bool GetGameOver(SnakeData* snake);
 
 Texture2D SnakeTextureDecide(int t, Data* data);
+float SnakeTurnDecide(int t, SnakeData* snake);
 void SnakeDraw(Data* data);
