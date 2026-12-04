@@ -81,7 +81,14 @@ void FlowUpdate(Data* data)
             VolumeInput(data);
             if(Quit(&data->menu))
             {
-                CloseWindow();
+                if(data->flow.past_state == MAIN_MENU || data->flow.past_state == GAME_OVER)
+                {
+                    CloseWindow();
+                }
+                else
+                {
+                    data->flow.state = MAIN_MENU;
+                }
             }
             if(Resume(&data->menu))
             {
