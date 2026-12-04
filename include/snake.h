@@ -2,6 +2,8 @@
 #include <vector>
 #include "raylib.h"
 
+#define DeathAniTime 0.75
+
 struct Data;
 
 struct Point {
@@ -18,6 +20,7 @@ struct SnakeData
     std::vector<Point> snake;
     float moveTimer;
     float MOVE_INTERVAL;
+    float DeathTimer;
 };
 
 
@@ -29,3 +32,4 @@ bool GetGameOver(SnakeData* snake);
 Texture2D SnakeTextureDecide(int t, Data* data);
 float SnakeTurnDecide(int t, SnakeData* snake);
 void SnakeDraw(Data* data);
+bool SnakeDTimeUpdate(SnakeData* snake);

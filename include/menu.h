@@ -12,6 +12,7 @@ struct MenuData
     RecButton quit_bt, resume_bt;
     Slider bgm_sl, sfx_sl;
     CirButton set_bt;
+    RecButton retry_bt;
 
 };
 
@@ -26,3 +27,5 @@ bool ArenaSetupUpdate(MenuData* menu);
 void ArenaSetupDraw(Data* data);
 
 void OverlayDraw();
+
+bool RetryUpdate(MenuData* menu);

@@ -75,8 +75,14 @@ void UIInnit(Data* data)
         100,
         100
     );
-}
 
+    data->menu.retry_bt = RecButton(
+        { 490, 400, 240, 72 },
+        data->rsc.retry_img[0],
+        data->rsc.retry_img[1]
+    );
+}
+/////////////////////PAUSE MENU/////////////////////////////////
 void VolumeInput(Data* data)
 {
     data->menu.bgm_sl.Update();
@@ -113,7 +119,7 @@ void SetDraw(Data* data)
     data->menu.resume_bt.Draw();
 }
 
-//arena setting panel
+/////////////////////arena setting panel///////////////////////////////
 bool ArenaSetupUpdate(MenuData* menu)
 {
     menu->W_sl.Update();
@@ -141,7 +147,7 @@ void ArenaSetupDraw(Data* data)
     data->menu.ArnSt_bt.Draw();
 }
 
-//in game overlaty
+//////////////////////////in game overlay/////////////////////////////
 void OverlayDraw()
 {
     DrawRectangle(16, 16, 4, 508, Grey[1]);
@@ -155,4 +161,8 @@ void OverlayDraw()
     DrawRectangle(744, 520, 200, 4, Grey[1]);
 }
 
-
+//////////////////////////GameOver////////////////////
+bool RetryUpdate(MenuData* menu)
+{
+    return menu->retry_bt.IsClicked();
+}

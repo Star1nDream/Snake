@@ -50,6 +50,7 @@ int Load(RscData* rsc)
         l*=LoadAndCheck(&rsc->start_img[i], TextFormat(IMG_DIR "/ui/start_%d.png",i));
         l*=LoadAndCheck(&rsc->quit_img[i], TextFormat(IMG_DIR "/ui/quit_%d.png",i));
         l*=LoadAndCheck(&rsc->resume_img[i], TextFormat(IMG_DIR "/ui/resume_%d.png",i));
+        l*=LoadAndCheck(&rsc->retry_img[i], TextFormat(IMG_DIR "/ui/retry_%d.png",i));
     }
     l*=LoadAndCheck(&rsc->apple_big_img, IMG_DIR "/ui/apple_big.png");
     l*=LoadAndCheck(&rsc->apple, IMG_DIR "/food/apple.png");
@@ -59,7 +60,9 @@ int Load(RscData* rsc)
     rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");
 
     rsc->pixeloid = LoadFont(FONT_DIR "/pixeloid_sans/PixeloidSans.ttf");
+    rsc->alagard = LoadFont(FONT_DIR "/alagard.ttf");
     l*=rsc->pixeloid.texture.id;
+    l*=rsc->alagard.texture.id;
     
     if(!l)
     {
@@ -90,6 +93,10 @@ void Unload(RscData* rsc)
     {
         UnloadTexture(texture);
     }
+    for (Texture2D texture : rsc->retry_img)
+    {
+        UnloadTexture(texture);
+    }
     UnloadTexture(rsc->apple_big_img);
     UnloadTexture(rsc->apple);
     UnloadTexture(rsc->set);
@@ -98,4 +105,5 @@ void Unload(RscData* rsc)
     UnloadMusicStream(rsc->bgm_1);
 
     UnloadFont(rsc->pixeloid);
+    UnloadFont(rsc->alagard);
 }

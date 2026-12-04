@@ -7,8 +7,10 @@ enum GameState
 {
     MAIN_MENU,
     ARENA_SETTING,
+    GAME_SETUP,
     PLAYING,
     PAUSED,
+    DEATH_ANIM,
     GAME_OVER
 };
 

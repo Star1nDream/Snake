@@ -13,6 +13,7 @@ struct RscData
     Texture2D start_img[2];
     Texture2D quit_img[2];
     Texture2D resume_img[2];
+    Texture2D retry_img[2];
     Texture2D apple_big_img;
     Texture2D apple;
     Texture2D set;
@@ -21,6 +22,7 @@ struct RscData
     Music bgm_1;
 
     Font pixeloid;
+    Font alagard;
 };
 
 

@@ -6,6 +6,9 @@ animation turned out better than I expected
 =1636=
 added paused menu
 redrew buttons
+=2251=
+added death animation time window and gameover menu
+    -animation is something for "when I have time"
 Over and out, for now.
 
 26/12/3 --Aster

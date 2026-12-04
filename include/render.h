@@ -1,5 +1,7 @@
 #pragma once
 
+
+
 void Render(Data* data);
 
 void MusicInnit(RscData* rsc);

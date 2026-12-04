@@ -4,6 +4,29 @@
 #include "raylib.h"
 #include "snake.h"
 #include "data.h"
+#include "color.h"
+
+void GameOverDraw(Data* data)
+{
+    data->menu.quit_bt.Draw();
+    data->menu.retry_bt.Draw();
+    DrawTextEx(
+        data->rsc.alagard,
+        "Your Journey Ends Here.",
+        { 110, 185 },
+        61,
+        1.5,
+        Grey[5]
+    );
+    DrawTextEx(
+        data->rsc.alagard,
+        "...or is it?",
+        { 420, 265 },
+        28,
+        1,
+        Grey[5]
+    );
+}
 
 void Render(Data* data)
 {
@@ -35,7 +58,18 @@ void Render(Data* data)
             SetDraw(data);
             break;
         }
-
+        case DEATH_ANIM:
+        {
+            MapDraw(&data->map);
+            OverlayDraw();
+            SnakeDraw(data);
+            break;
+        }
+        case GAME_OVER:
+        {
+            GameOverDraw(data);
+            break;
+        }
     }
 }
 
@@ -48,3 +82,4 @@ void MusicUpdate(Data* data)
 {
     UpdateMusicStream(data->rsc.bgm_1);
 }
+

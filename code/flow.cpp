@@ -31,15 +31,7 @@ void FlowUpdate(Data* data)
             }
             if (data->menu.start_bt.IsClicked())
             {
-                if(data->flow.mode == NORMAL)
-                {
-                    data->flow.state = ARENA_SETTING;
-                }
-                else
-                {
-                    SnakeSetup(data);
-                    data->flow.state = PLAYING;
-                }
+                data->flow.state= GAME_SETUP;
             }
             if (data->menu.set_bt.IsClicked())
             {
@@ -47,6 +39,18 @@ void FlowUpdate(Data* data)
                 data->flow.state = PAUSED ;
             }
             break;
+        case GAME_SETUP:
+        {
+            SnakeSetup(data);
+            if(data->flow.mode == NORMAL)
+            {
+                data->flow.state = ARENA_SETTING;
+            }
+            else
+            {
+                data->flow.state = PLAYING;
+            }
+        }
         case ARENA_SETTING:
         {
             if (ArenaSetupUpdate(&data->menu))
@@ -68,7 +72,7 @@ void FlowUpdate(Data* data)
             if(GetGameOver(&data->snake)==true)
             {
                 TraceLog(LOG_INFO, "DEAD");
-                data->flow.state = GAME_OVER;
+                data->flow.state = DEATH_ANIM;
             }
             if (data->menu.set_bt.IsClicked())
             {
@@ -76,12 +80,11 @@ void FlowUpdate(Data* data)
                 data->flow.state = PAUSED ;
             }
             break;
-
         case PAUSED:
             VolumeInput(data);
             if(Quit(&data->menu))
             {
-                if(data->flow.past_state == MAIN_MENU || data->flow.past_state == GAME_OVER)
+                if(data->flow.past_state == MAIN_MENU)
                 {
                     CloseWindow();
                 }
@@ -95,9 +98,23 @@ void FlowUpdate(Data* data)
                 data->flow.state = data->flow.past_state;
             }
             break;
-
+        case DEATH_ANIM:
+        {
+            if(SnakeDTimeUpdate(&data->snake))
+            {
+                data->flow.state = GAME_OVER;
+            }
+            break;
+        }
         case GAME_OVER:
-            
+            if(RetryUpdate(&data->menu))
+            {
+                data->flow.state = GAME_SETUP;
+            }
+            if(Quit(&data->menu))
+            {
+                data->flow.state = MAIN_MENU;
+            }
             break;
     }
 }

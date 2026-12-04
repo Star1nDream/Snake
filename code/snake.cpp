@@ -16,6 +16,7 @@ void SnakeSetup(Data* data)
     data->snake.dir = UP;
     data->snake.nextDir = UP;
     data->snake.moveTimer = 0.0f;
+    data->snake.DeathTimer = 0.0;
     data->snake.MOVE_INTERVAL=0.15f;
     data->snake.snake.clear();
 
@@ -44,8 +45,10 @@ void SnakeInput(SnakeData* snake)
 // 更新蛇的移動與碰撞邏輯
 void SnakeLogic(Data* data)
 {
-    if (data->snake.gameOver || data->snake.snake.empty()) return; // game over'd
-
+    if (data->snake.gameOver || data->snake.snake.empty()) 
+    {
+        return; // game over'd
+    }
     data->snake.moveTimer += GetFrameTime(); //or else add game time
     if (data->snake.moveTimer < data->snake.MOVE_INTERVAL) return; //not yet to move
     data->snake.moveTimer -= data->snake.MOVE_INTERVAL; //reset timer
@@ -235,4 +238,13 @@ void SnakeDraw(Data* data)
                 SnakeTurnDecide((int)i, &data->snake),
                 WHITE);
     }
+}
+
+bool SnakeDTimeUpdate(SnakeData* snake)
+{
+    if(snake->gameOver)
+    {
+        snake->DeathTimer += GetFrameTime();
+    }
+    return snake->DeathTimer >= DeathAniTime;
 }
