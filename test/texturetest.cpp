@@ -36,11 +36,12 @@ int main()
     LoadSnakeTextures();
     Texture2D snake_tail = LoadTexture(IMG_DIR "/snake/snake_tail.png");
     Texture2D start = LoadTexture(IMG_DIR "/ui/start_0.png");
+    Texture2D test = LoadTexture(IMG_DIR "/Lachesis.png");
 
     // 確認圖片是否成功載入
-    if (snake_tail.id == 0 )
+    if (test.id == 0 )
     {
-        TraceLog(LOG_ERROR, "Failed to load snake texture!");
+        TraceLog(LOG_ERROR, "Failed to load texture!");
         CloseWindow();
         return 1;
     }
@@ -56,7 +57,7 @@ int main()
         //DrawLineEx({234, 0}, {234, screen_h }, 6.0f, Grey[2]);
 
         //inner gird
-        int a=20;
+        /*int a=20;
         int b=480/a;
         for(int i=1;i<a;i++)
         {
@@ -67,27 +68,30 @@ int main()
         DrawRectangle(236, 26, 4, 488, Grey[2]);
         DrawRectangle(236, 26, 488, 4, Grey[2]);
         DrawRectangle(720, 26, 4, 488, Grey[2]);
-        DrawRectangle(236, 510, 488, 4, Grey[2]);
+        DrawRectangle(236, 510, 488, 4, Grey[2]);*/
 
 
         // draw snake 
-
+        /*
         DrawTextureEx(snake_head, Vector2{50, 150}, 0.0f, 1.0f, WHITE);
         for(int i=0;i<3;i++)
         {
             DrawTextureEx(snake_body, Vector2{74+24*i, 150}, 0.0f, 1.0f, WHITE);
         }
         
-        /*for(int i=0;i<4;i++)
+        for(int i=0;i<4;i++)
         {
             DrawTextureEx(snake_img[i], Vector2{70+20*i, 150}, 0.0f, 1.0f, WHITE);
-        }*/
+        }
         DrawTextureEx(snake_tail, Vector2{146, 150}, 0.0f, 1.0f, WHITE);
-        DrawTextureEx(start, Vector2{500, 150}, 0.0f, 1.0f, WHITE);
+        DrawTextureEx(start, Vector2{500, 150}, 0.0f, 1.0f, WHITE); 
+        
 
-        /*DrawTextureEx(snake, Vector2{200, 150}, 0.0f, 1.5f, WHITE);
+        DrawTextureEx(snake, Vector2{200, 150}, 0.0f, 1.5f, WHITE);
         DrawTextureEx(snake, Vector2{400, 150}, 0.0f, 2.0f, WHITE);
         DrawTextureEx(snake, Vector2{600, 150}, 0.0f, 2.5f, WHITE);*/
+
+        DrawTexture(test, 480, 270, WHITE);
 
         EndDrawing();
     }
@@ -97,6 +101,8 @@ int main()
     UnloadSnakeTextures();
     UnloadTexture(snake_tail);
     UnloadTexture(start);
+    
+    UnloadTexture(test);
 
     CloseWindow();
 

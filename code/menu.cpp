@@ -155,6 +155,7 @@ void OverlayDraw()
     DrawRectangle(16, 16, 200, 4, Grey[1]);
     DrawRectangle(16, 520, 200, 4, Grey[1]);
 
+    DrawRectangle(748, 213, 192, 2, Grey[1]); // line between boss protrait and dialog box
     DrawRectangle(744, 16, 4, 508, Grey[1]);
     DrawRectangle(940, 16, 4, 508, Grey[1]);
     DrawRectangle(744, 16, 200, 4, Grey[1]);

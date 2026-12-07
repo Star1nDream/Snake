@@ -5,22 +5,32 @@
 
 struct RscData
 {
-    Texture2D snake_img[SNAKE_TEXTURE_COUNT];
+    // snake
+    Texture2D snake_img[SNAKE_TEXTURE_COUNT]; //currently not used
     Texture2D snake_head;
     Texture2D snake_body;
     Texture2D snake_tail;
     Texture2D snake_turn_left, snake_turn_right;
+
+    //boss
+    Texture2D lachesis;
+
+    //uis
     Texture2D start_img[2];
     Texture2D quit_img[2];
     Texture2D resume_img[2];
     Texture2D retry_img[2];
     Texture2D apple_big_img;
-    Texture2D apple;
     Texture2D set;
     Image icon; 
 
+    //food
+    Texture2D apple;
+
+    //bgms
     Music bgm_1;
 
+    //fonts
     Font pixeloid;
     Font alagard;
 };

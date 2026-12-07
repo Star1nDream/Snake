@@ -39,12 +39,16 @@ void UnloadSnakeTextures(RscData* rsc)
 int Load(RscData* rsc)
 {
     int l=1; //check if any load failed
+
+    //snake
     l*=LoadAndCheck(&rsc->snake_head, IMG_DIR "/snake/snake_head.png");
     l*=LoadAndCheck(&rsc->snake_body, IMG_DIR "/snake/snake_body.png");
-    //l*=LoadSnakeTextures();
+        //l*=LoadSnakeTextures();
     l*=LoadAndCheck(&rsc->snake_turn_left, IMG_DIR "/snake/snake_turn_left.png");
     l*=LoadAndCheck(&rsc->snake_turn_right, IMG_DIR "/snake/snake_turn_right.png");
     l*=LoadAndCheck(&rsc->snake_tail, IMG_DIR "/snake/snake_tail.png");
+
+    //uis
     for(int i=0;i<2;i++)
     {
         l*=LoadAndCheck(&rsc->start_img[i], TextFormat(IMG_DIR "/ui/start_%d.png",i));
@@ -53,12 +57,19 @@ int Load(RscData* rsc)
         l*=LoadAndCheck(&rsc->retry_img[i], TextFormat(IMG_DIR "/ui/retry_%d.png",i));
     }
     l*=LoadAndCheck(&rsc->apple_big_img, IMG_DIR "/ui/apple_big.png");
-    l*=LoadAndCheck(&rsc->apple, IMG_DIR "/food/apple.png");
     l*=LoadAndCheck(&rsc->set, IMG_DIR "/ui/gear.png");
     rsc->icon =LoadImage(IMG_DIR "/food/apple.png");
 
+    //foods
+    l*=LoadAndCheck(&rsc->apple, IMG_DIR "/food/apple.png");
+
+    //boss
+    l*=LoadAndCheck(&rsc->lachesis, IMG_DIR "/boss/lachesis.png");
+
+    //bgms
     rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");
 
+    //fonts
     rsc->pixeloid = LoadFont(FONT_DIR "/pixeloid_sans/PixeloidSans.ttf");
     rsc->alagard = LoadFont(FONT_DIR "/alagard.ttf");
     l*=rsc->pixeloid.texture.id;
@@ -75,12 +86,15 @@ int Load(RscData* rsc)
 
 void Unload(RscData* rsc)
 {
+    //snake
     UnloadTexture(rsc->snake_head);
     UnloadTexture(rsc->snake_body);
     UnloadTexture(rsc->snake_turn_left);
     UnloadTexture(rsc->snake_turn_right);
-    //UnloadSnakeTextures();
+        //UnloadSnakeTextures();
     UnloadTexture(rsc->snake_tail);
+
+    //uis
     for (Texture2D texture : rsc->start_img)
     {
         UnloadTexture(texture);
@@ -98,12 +112,19 @@ void Unload(RscData* rsc)
         UnloadTexture(texture);
     }
     UnloadTexture(rsc->apple_big_img);
-    UnloadTexture(rsc->apple);
     UnloadTexture(rsc->set);
     UnloadImage(rsc->icon);
 
+    //foods
+    UnloadTexture(rsc->apple);
+
+    //boss
+    UnloadTexture(rsc->lachesis);
+
+    //bgms
     UnloadMusicStream(rsc->bgm_1);
 
+    //fonta
     UnloadFont(rsc->pixeloid);
     UnloadFont(rsc->alagard);
 }

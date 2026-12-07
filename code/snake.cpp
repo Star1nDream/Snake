@@ -21,8 +21,8 @@ void SnakeSetup(Data* data)
     data->snake.snake.clear();
 
     // 在地圖中央初始化 5 節身體（頭朝上、身體往下）
-    int startX = data->menu.W_sl.GetValue() / 2;
-    int startY = data->menu.H_sl.GetValue()/ 2+1;
+    int startX = data->map.w / 2;
+    int startY = data->map.h/ 2+1;
     for (int i = 0; i < 5; i++)
     {
         data->snake.snake.push_back({startX, startY-(i==0)});

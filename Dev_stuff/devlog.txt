@@ -1,4 +1,11 @@
 
+26/17/02 --Aster
+drew Lachesis and put her in
+but in a temperary code line tho
+still figuring out the best strudcture for boss codes
+Goal this week: finish Lachesis and complete the structure of level/upgrade sys
+Over and out, for now.
+
 26/12/04 --Aster
 snake is running with the image!
 didnt expect to use cross here
