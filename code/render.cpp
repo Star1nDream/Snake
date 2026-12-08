@@ -51,6 +51,7 @@ void Render(Data* data)
             data->menu.set_bt.Draw();
             MapDraw(&data->map);
             AppleDraw(data);
+            BoosterDraw(data);
             DrawTexture(data->rsc.lachesis, 748, 20, WHITE);
             OverlayDraw();
             SnakeDraw(data);
