@@ -4,6 +4,7 @@
 #include "data.h"
 #include "RSCManager.h"
 #include "color.h"
+#include "apple.h"
 
 using namespace std;
 
@@ -65,9 +66,10 @@ void SnakeLogic(Data* data)
         case RIGHT: nextHead.x++; break;
     }
 
-    // 2. 撞牆判定
+    // 2. 撞牆或撞到障礙判定
     if (nextHead.x < 0 || nextHead.x >= data->map.w ||
-        nextHead.y < 0 || nextHead.y >= data->map.h)
+        nextHead.y < 0 || nextHead.y >= data->map.h ||
+        data->map.ocupy[nextHead.y][nextHead.x])
     {
         data->snake.gameOver = true;
         //TraceLog(LOG_INFO, "bonk");
@@ -85,9 +87,16 @@ void SnakeLogic(Data* data)
         }
     }
 
-    // 4. 頭增尾刪：完成移動
-    data->snake.snake.insert(data->snake.snake.begin(), nextHead); //queue-ish
-    data->snake.snake.pop_back();
+    // 4. 頭增尾刪：吃到蘋果就不山尾巴
+    data->snake.snake.insert(data->snake.snake.begin(), nextHead);
+    if (AppleCheckEat(data, nextHead))
+    {
+        AppleSpawn(data);
+    }
+    else
+    {
+        data->snake.snake.pop_back();
+    }
 }
 
 bool GetGameOver(SnakeData* snake)

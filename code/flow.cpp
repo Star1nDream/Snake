@@ -3,7 +3,7 @@
 #include "map.h"
 #include "snake.h"
 #include "data.h"
-
+#include "apple.h"
 
 void FlowInit(FlowData* flow)
 {

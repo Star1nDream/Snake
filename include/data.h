@@ -5,6 +5,7 @@
 #include "RSCManager.h"
 #include "menu.h"
 #include "snake.h"
+#include "apple.h"
 
 #define GRID 24
 
@@ -15,4 +16,5 @@ struct Data
     RscData rsc;
     MenuData menu;
     SnakeData snake;
+    AppleData apple;
 };
