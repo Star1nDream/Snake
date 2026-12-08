@@ -8,6 +8,7 @@ struct MapData
     int h=20;
     int map_x;
     int map_y;
+    bool ocupy[20][20]={0};
 };
 
 
