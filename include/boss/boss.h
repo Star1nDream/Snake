@@ -39,7 +39,8 @@ protected:
 
 
 // boss managers
-void BossManager(Data* data);
+void BossInnit(BossData* boss);
 void BossPoint(Data* data);
+void BossManager(Data* data);
 void BossUpdate();
 void BossDraw(Data* data);

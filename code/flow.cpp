@@ -55,6 +55,7 @@ void FlowUpdate(Data* data)
                 SnakeSetup(data);
                 AppleSpawn(data);
                 BoosterReset(data);
+                BossInnit(&data->boss);
                 data->flow.state = PLAYING;
             }
             break;
