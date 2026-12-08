@@ -22,6 +22,7 @@ add_executable(snake #as a variable/ group name
     code/boss/boss.cpp
     code/boss/lachesis.cpp
     code/apple.cpp
+    code/booster.cpp
     #add other cpp for main game
     )
 target_link_libraries(snake PRIVATE raylib)

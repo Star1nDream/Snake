@@ -18,6 +18,11 @@ static bool IsTileBlocked(Data* data, int x, int y)
             return true;
         }
     }
+    // 3. 檢查 Booster，避免道具重疊
+    if (data->booster.active && data->booster.pos.x == x && data->booster.pos.y == y)
+    {
+        return true;
+    }
 
     return false;
 }

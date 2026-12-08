@@ -21,6 +21,10 @@ struct SnakeData
     float moveTimer;
     float MOVE_INTERVAL;
     float DeathTimer;
+
+    float boostTimer; // speed boost timer
+    float boostDuration; // speed boost duration
+    float boostFactor;   // 移動間隔倍率(越小越快)
 };
 
 

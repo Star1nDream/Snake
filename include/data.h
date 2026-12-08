@@ -6,6 +6,7 @@
 #include "menu.h"
 #include "snake.h"
 #include "apple.h"
+#include "booster.h"
 #include "boss.h"
 
 #define GRID 24
@@ -18,5 +19,6 @@ struct Data
     MenuData menu;
     SnakeData snake;
     AppleData apple;
+    BoosterData booster;
     BossData boss;
 };

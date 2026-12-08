@@ -5,6 +5,7 @@
 #include "RSCManager.h"
 #include "color.h"
 #include "apple.h"
+#include "booster.h"
 
 using namespace std;
 
@@ -19,6 +20,9 @@ void SnakeSetup(Data* data)
     data->snake.moveTimer = 0.0f;
     data->snake.DeathTimer = 0.0;
     data->snake.MOVE_INTERVAL=0.15f;
+    data->snake.boostTimer = 0.0f;
+    data->snake.boostDuration = 5.0f; // example duration for speed boost
+    data->snake.boostFactor = 0.55f;   // example speed boost factor (lower is faster)
     data->snake.snake.clear();
 
     // 在地圖中央初始化 5 節身體（頭朝上、身體往下）
@@ -50,9 +54,15 @@ void SnakeLogic(Data* data)
     {
         return; // game over'd
     }
-    data->snake.moveTimer += GetFrameTime(); //or else add game time
-    if (data->snake.moveTimer < data->snake.MOVE_INTERVAL) return; //not yet to move
-    data->snake.moveTimer -= data->snake.MOVE_INTERVAL; //reset timer
+    float currentInterval = data->snake.MOVE_INTERVAL;
+    if (data->snake.boostTimer > 0.0f)
+    {
+        currentInterval *= data->snake.boostFactor; // apply speed boost
+    }
+
+    data->snake.moveTimer += GetFrameTime();
+    if (data->snake.moveTimer < currentInterval) return;
+    data->snake.moveTimer -= currentInterval;
 
     data->snake.dir = data->snake.nextDir;
 
@@ -87,7 +97,7 @@ void SnakeLogic(Data* data)
         }
     }
 
-    // 4. 頭增尾刪：吃到蘋果就不山尾巴
+    // 4. 頭增尾刪：吃到蘋果就不刪尾巴
     data->snake.snake.insert(data->snake.snake.begin(), nextHead);
     if (AppleCheckEat(data, nextHead))
     {
@@ -96,6 +106,12 @@ void SnakeLogic(Data* data)
     else
     {
         data->snake.snake.pop_back();
+    }
+    // 5. 吃到Booster觸發/刷新加速
+    if (BoosterCheckEat(data, nextHead))
+    {
+        data->booster.active = false;
+        data->snake.boostTimer = data->snake.boostDuration; // reset boost timer
     }
 }
 
