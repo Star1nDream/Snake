@@ -12,22 +12,38 @@ void Lachesis::Innit()
     skillCD = 0;
     routeTimer = 0;
     fail=false;
-    deploy.clear();
+    active=false;
+    gen=false;
+}
+void Lachesis::SkillInnit()
+{
+    skillCD=0;
+    routeTimer=0;
+    tile_count=0;
+    aniTimer=0;
+    active=true;
+    gen=true;
 }
 
 bool Lachesis::DeployTile(cord target, int n)
 {
-    if(data->map.ocupy[target.x][target.y])
+    int x=target.x + mhtMap[n].x;
+    int y=target.y + mhtMap[n].y;
+    if(x<0 || x>19 || y<0 || y>19 || data->map.ocupy[x][y]==1) //check if current choice is valid
     {
         return 0;
-    }
-    deploy.
+    } 
+    data->map.ocupy[x][y]=1;
+    tile_map[x][y]=1;
+    tile_count++;
+    return 1;
 }
 
 void Lachesis::SkillGen()
 {
+    
     aniTimer+= GetFrameTime();
-    if(aniTimer>= anigap)
+    if(aniTimer >= anigap)
     {
         int n = GetRandomValue(0, 19);
         if(tile_count==0)
@@ -44,13 +60,12 @@ void Lachesis::SkillGen()
             }
             try_count++;
         }///////add fail-to-gen prot
-
+        aniTimer=0;
     }
 }
 
 void Lachesis::SkillUpdate()
 {
-    //int tile_count=0;
     
 
 }
@@ -70,6 +85,10 @@ void Lachesis::Update()
     }
 
     if(skillCD >= cd)
+    {
+        SkillInnit();
+    }
+    if(active)
     {
         SkillUpdate();
     }

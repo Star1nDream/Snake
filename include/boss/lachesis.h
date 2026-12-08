@@ -1,7 +1,6 @@
 #pragma once
 
 #include "boss.h"
-#include <vector>
 
 #define cd 15
 #define timer 10
@@ -14,10 +13,7 @@ struct cord
     int y;
 };
 
-cord mhtMap[20]={{0, 5}, {-1, 4}, {-2, 3}, {-3, 2},{-4, 1},
-                {-5, 0}, {-4, -1}, {-3, -2}, {-2, -3}, {-1, -4},
-                {0, -5}, {1, -4}, {2, -3}, {3, -2}, {4, -1},
-                {5, 0}, {4, 1}, {3, 2}, {2, 3}, {1, 4}};
+
 
 class Lachesis : public Boss
 {
@@ -30,6 +26,7 @@ public:
     bool Finished() override;
     bool Failed() override;
 
+    void SkillInnit();
     void SkillGen();
     void SkillUpdate();
     bool DeployTile(cord target, int n);
@@ -41,7 +38,13 @@ private:
     float skillCD;
     float routeTimer;
     float aniTimer;
+    bool active, gen;
     int tile_count;
-    cord target;    
-    std::vector<cord> deploy;
+    cord target;
+    bool tile_map[20][20]={0};
+
+    cord mhtMap[20]={{0, 5}, {-1, 4}, {-2, 3}, {-3, 2},{-4, 1},
+                {-5, 0}, {-4, -1}, {-3, -2}, {-2, -3}, {-1, -4},
+                {0, -5}, {1, -4}, {2, -3}, {3, -2}, {4, -1},
+                {5, 0}, {4, 1}, {3, 2}, {2, 3}, {1, 4}};
 };
