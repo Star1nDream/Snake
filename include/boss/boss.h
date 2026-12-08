@@ -3,17 +3,18 @@
 
 #define bossgap 90
 
+enum BossID
+{
+    LACHESIS
+};
+
 struct Data;
 
 struct BossData
 {
     bool fighting;
     float bossTimer;
-};
-
-enum BossID
-{
-    LACHESIS
+    BossID nowboss;
 };
 
 class Boss
@@ -38,7 +39,7 @@ protected:
 
 
 // boss managers
-void BossManager(BossData* boss);
-void BossPoint(BossID id);
+void BossManager(Data* data);
+void BossPoint(Data* data);
 void BossUpdate();
 void BossDraw(Data* data);

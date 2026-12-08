@@ -11,29 +11,29 @@ void BossInnit(BossData* boss)
     boss->fighting=0;
 }
 
-void BossManager(BossData* boss)//rework later
+void BossPoint(Data* data)
 {
-    boss->bossTimer += GetFrameTime();
-    if(boss->bossTimer >= bossgap)
-    {
-        BossID id;
-        id = LACHESIS ; 
-        BossPoint(id);
-    }
-    
-}
-
-void BossPoint(BossID id)
-{
-    switch (id)
+    switch (data->boss.nowboss)
     {
         case LACHESIS:
-            currentBoss = std::make_unique<Lachesis>();
+            currentBoss = std::make_unique<Lachesis>(data);
             break;
 
     }
 
     currentBoss->Innit();
+}
+
+void BossManager(Data* data)//rework later
+{
+    data->boss.bossTimer += GetFrameTime();
+    if(data->boss.bossTimer >= bossgap)
+    {
+        BossID id;
+        id = LACHESIS ; 
+        BossPoint(data);
+    }
+    
 }
 
 void BossUpdate()

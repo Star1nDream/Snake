@@ -88,7 +88,7 @@ void FlowUpdate(Data* data)
             }
             if(data->flow.mode == HARD)
             {
-                BossManager(&data->boss);
+                BossManager(data);
                 BossUpdate();
             }
             break;
