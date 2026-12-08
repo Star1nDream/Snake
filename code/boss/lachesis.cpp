@@ -10,7 +10,7 @@ Lachesis::Lachesis(Data* data)
 void Lachesis::Innit()
 {
     pass_count = 0;
-    skillCD = 0;
+    skillCD = 10;
     routeTimer = 0;
     fail=false;
     //win = false;

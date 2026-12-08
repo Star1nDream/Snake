@@ -1,7 +1,20 @@
 #pragma once
+#include <memory>
+
+#define bossgap 90
 
 struct Data;
 
+struct BossData
+{
+    bool fighting;
+    float bossTimer;
+};
+
+enum BossID
+{
+    LACHESIS
+};
 
 class Boss
 {
@@ -10,22 +23,22 @@ public:
 
     virtual void Innit() = 0;
     virtual int Update() = 0;
-    virtual bool Finished() =0;
-    virtual bool Failed() = 0;
+    //virtual bool Finished() =0;
+    //virtual bool Failed() = 0;
 
-    virtual void Draw(Data* data)
-    {
-        DrawHealthBar(data);
-        DrawDialogue(data);
-        DrawBossSprite(data);
-
-        DrawSpecialEffect(data);
-    }
+    virtual void Draw(Data* data) =0; //if need extra animation draw then unify
 
 protected:
-    virtual void DrawBossSprite(Data* data) = 0;
-    virtual void DrawSpecialEffect(Data* data) {}
+    //virtual void DrawBossSprite(Data* data) = 0;
+    //virtual void DrawSpecialEffect(Data* data) {}
 
-    void DrawHealthBar(Data* data);
-    void DrawDialogue(Data* data);
+    //void DrawHealthBar(Data* data);
+    //void DrawDialogue(Data* data);
 };
+
+
+// boss managers
+void BossManager(BossData* boss);
+void BossPoint(BossID id);
+void BossUpdate();
+void BossDraw(Data* data);
