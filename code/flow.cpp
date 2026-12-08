@@ -50,6 +50,7 @@ void FlowUpdate(Data* data)
             {
                 data->flow.state = PLAYING;
             }
+            break;
         }
         case ARENA_SETTING:
         {
