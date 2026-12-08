@@ -1,5 +1,6 @@
 #include "lachesis.h"
 #include "data.h"
+#include "snake.h"
 
 Lachesis::Lachesis(Data* data)
 
@@ -9,9 +10,10 @@ Lachesis::Lachesis(Data* data)
 void Lachesis::Innit()
 {
     pass_count = 0;
-    skillCD = 0;
+    skillCD = 10;
     routeTimer = 0;
     fail=false;
+    //win = false;
     active=false;
     gen=false;
 }
@@ -41,7 +43,10 @@ bool Lachesis::DeployTile(cord target, int n)
 
 void Lachesis::SkillGen()
 {
-    
+    if(!gen)
+    {
+        return;
+    }
     aniTimer+= GetFrameTime();
     if(aniTimer >= anigap)
     {
@@ -51,7 +56,7 @@ void Lachesis::SkillGen()
             target={GetRandomValue(0,19), GetRandomValue(0, 19)};
         }
         int try_count = 0;
-        while(!DeployTile(target, n) && try_count<20)//try to deploy until success
+        while(!DeployTile(target, n) && try_count <20)//try to deploy until success
         {
             n++;
             if(n>19)
@@ -59,37 +64,77 @@ void Lachesis::SkillGen()
                 n=0;
             }
             try_count++;
-        }///////add fail-to-gen prot
+        }
+        if((try_count>19 && tile_count >0) || tile_count >= tilecap )
+        {
+            gen=false;
+        }
         aniTimer=0;
     }
 }
 
 void Lachesis::SkillUpdate()
 {
-    
-
-}
-
-void Lachesis::Update()
-{
-    skillCD += GetFrameTime();
-    routeTimer += GetFrameTime();
+    if(tile_map[data->snake.snake[0].x][data->snake.snake[0].y])
+    {
+        tile_map[data->snake.snake[0].x][data->snake.snake[0].y] = 1;
+        tile_count--;
+        if(tile_count<=0)
+        {
+            pass_count++;
+            active=false;
+        }
+        return;
+    }
     if(routeTimer >= timer)
     {
         fail = true;
-        return;
+    }
+}
+
+int Lachesis::Update()
+{
+    skillCD += GetFrameTime();
+    routeTimer += GetFrameTime();
+    if(fail)
+    {
+        return -1;
     }
     if(pass_count== pass)
     {
-        return;
+        //win=true;
+        return 1;
     }
 
     if(skillCD >= cd)
     {
         SkillInnit();
     }
+    if(gen)
+    {
+        SkillGen();
+    }
     if(active)
     {
         SkillUpdate();
+    }
+    return 0;
+}
+
+void Lachesis::Draw(Data* data)
+{
+    DrawTexture(data->rsc.lachesis, 748, 20, WHITE);
+    for(int i=0; i<20 ; i++)
+    {
+        for(int j=0; j<20 ; j++)
+        {
+            if(tile_map[i][j])
+            {
+                DrawTexture(data->rsc.lachesis_select, 
+                            data->map.map_x + GRID*i,
+                            data->map.map_y + GRID*j,
+                            WHITE);
+            }
+        }
     }
 }

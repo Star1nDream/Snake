@@ -5,6 +5,7 @@
 #define cd 15
 #define timer 10
 #define anigap 0.1
+#define tilecap 9
 #define pass 3
 
 struct cord
@@ -21,10 +22,10 @@ public:
     Lachesis(Data* data);
 
     void Innit() override;
-    void Update() override;
+    int Update() override;
     void Draw(Data* data) override;
-    bool Finished() override;
-    bool Failed() override;
+    //bool Finished() override;
+    //bool Failed() override;
 
     void SkillInnit();
     void SkillGen();

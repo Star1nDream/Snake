@@ -4,6 +4,7 @@
 #include "snake.h"
 #include "data.h"
 #include "apple.h"
+#include "boss.h"
 
 void FlowInit(FlowData* flow)
 {
@@ -84,6 +85,11 @@ void FlowUpdate(Data* data)
             {
                 data->flow.past_state= data->flow.state;
                 data->flow.state = PAUSED ;
+            }
+            if(data->flow.mode == HARD)
+            {
+                BossManager(&data->boss);
+                BossUpdate();
             }
             break;
         case PAUSED:

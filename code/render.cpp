@@ -6,6 +6,7 @@
 #include "data.h"
 #include "color.h"
 #include "apple.h"
+#include "boss.h"
 
 void GameOverDraw(Data* data)
 {
@@ -55,6 +56,10 @@ void Render(Data* data)
             DrawTexture(data->rsc.lachesis, 748, 20, WHITE);
             OverlayDraw();
             SnakeDraw(data);
+            if(data->flow.mode == HARD)
+            {
+                BossDraw(data);
+            }
             break;
         }
         case PAUSED:
