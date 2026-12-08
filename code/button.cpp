@@ -31,7 +31,7 @@ void RecButton::Draw()
     ); 
 }
 bool RecButton::IsClicked()
-{
+{ 
     this -> IsHovered();
     return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }

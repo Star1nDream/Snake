@@ -3,7 +3,6 @@
 #include "data.h"
 #include "color.h"
 
-
 void MapInnit(Data* data)
 {
     data->map.w = data->menu.W_sl.GetValue();

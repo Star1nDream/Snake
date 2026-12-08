@@ -50,6 +50,7 @@ void Render(Data* data)
             data->menu.set_bt.Draw();
             MapDraw(&data->map);
             DrawTexture(data->rsc.lachesis, 748, 20, WHITE);////////temp//////move/this/later/////////
+            DrawTexture(data->rsc.lachesis_select, data->map.map_x+5*GRID, data->map.map_y+5*GRID, WHITE);
             OverlayDraw();
             SnakeDraw(data);
             break;

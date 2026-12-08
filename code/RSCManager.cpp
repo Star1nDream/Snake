@@ -64,7 +64,8 @@ int Load(RscData* rsc)
     l*=LoadAndCheck(&rsc->apple, IMG_DIR "/food/apple.png");
 
     //boss
-    l*=LoadAndCheck(&rsc->lachesis, IMG_DIR "/boss/lachesis.png");
+    l*=LoadAndCheck(&rsc->lachesis, IMG_DIR "/boss/lachesis/lachesis.png");
+    l*=LoadAndCheck(&rsc->lachesis_select, IMG_DIR "/boss/lachesis/lachesis_select.png");
 
     //bgms
     rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");

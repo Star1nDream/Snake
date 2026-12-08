@@ -13,7 +13,7 @@ struct RscData
     Texture2D snake_turn_left, snake_turn_right;
 
     //boss
-    Texture2D lachesis;
+    Texture2D lachesis, lachesis_select;
 
     //uis
     Texture2D start_img[2];
