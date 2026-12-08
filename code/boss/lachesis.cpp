@@ -9,6 +9,14 @@ Lachesis::Lachesis(Data* data)
 }
 void Lachesis::Innit()
 {
+    TraceLog(LOG_INFO, "Lachesis innit");
+    for(int i=0; i<20 ; i++)
+    {
+        for(int j=0; j<20; j++)
+        {
+            tile_map[i][j]=0;
+        }
+    }
     pass_count = 0;
     skillCD = 13;
     routeTimer = 0;
@@ -28,23 +36,33 @@ void Lachesis::SkillInnit()
     gen=true;
 }
 
-bool Lachesis::DeployTile(cord tg, int n)
+bool Lachesis::DeployTile(cord tg, int tc)///////////keep the n and random to turn left and right for a bit
 {
-    int x=tg.x + mhtMap[n].x;
-    int y=tg.y + mhtMap[n].y;
+    dir += GetRandomValue(-2-tc, 2+tc);
+    if(dir<0)
+    {
+        dir += 40;
+        dir %=20;
+    }
+    else if(dir >19)
+    {
+        dir %= 20;
+    }
+    int x=tg.x + mhtMap[dir].x;
+    int y=tg.y + mhtMap[dir].y;
     if(x<0 || x>19 || y<0 || y>19 || data->map.ocupy[x][y]==1) //check if current choice is valid
     {
-        TraceLog(LOG_INFO, TextFormat("fail: [%d][%d] + [%d][%d]", tg.x, tg.y ,mhtMap[n].x , mhtMap[n].y ));
+        TraceLog(LOG_INFO, TextFormat("fail: [%d][%d] + [%d][%d]", tg.x, tg.y ,mhtMap[dir].x , mhtMap[dir].y ));
         return 0;
     } 
     data->map.ocupy[x][y]=1;
     tile_map[x][y]=1;
     tile_count++;
     gen_count++;
-    target.x += mhtMap[n].x;
-    target.y += mhtMap[n].y;
+    target.x += mhtMap[dir].x;
+    target.y += mhtMap[dir].y;
     
-    TraceLog(LOG_INFO, TextFormat("gen: [%d][%d] + [%d][%d], %d", tg.x, tg.y ,mhtMap[n].x , mhtMap[n].y , tile_count));
+    TraceLog(LOG_INFO, TextFormat("gen: [%d][%d] + [%d][%d], %d", tg.x, tg.y ,mhtMap[dir].x , mhtMap[dir].y , tile_count));
     return 1;
 }
 
@@ -57,22 +75,18 @@ void Lachesis::SkillGen()
     aniTimer+= GetFrameTime();
     if(aniTimer >= anigap)
     {
-        int n = GetRandomValue(0, 11);
         if(gen_count==0)
         {
             target={GetRandomValue(0,19), GetRandomValue(0, 19)};
+            dir=GetRandomValue(0, 19);
         }
         int try_count = 0;
-        while(!DeployTile(target, n) && try_count <12)//try to deploy until success
+        while(!DeployTile(target, try_count) && try_count <20)//try to deploy until success
         {
-            n++;
-            if(n>11)
-            {
-                n=0;
-            }
+            dir++;
             try_count++;
         }
-        if((try_count>11 && gen_count >0) || gen_count >= tilecap )
+        if((try_count>19 && gen_count >0) || gen_count >= tilecap )
         {
             gen=false;
         }
@@ -106,6 +120,7 @@ int Lachesis::Update()
     routeTimer += GetFrameTime();
     if(fail)
     {
+        TraceLog(LOG_INFO, "failed");
         return -1;
     }
     if(pass_count== pass)

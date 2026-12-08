@@ -50,12 +50,13 @@ void FlowUpdate(Data* data)
             }
             else
             {
+                
                 data->map.w = 20;
                 data->map.h = 20;
                 SnakeSetup(data);
                 AppleSpawn(data);
                 BoosterReset(data);
-                BossInnit(&data->boss);
+                BossInnit(data);
                 data->flow.state = PLAYING;
             }
             break;

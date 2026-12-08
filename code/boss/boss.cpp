@@ -5,12 +5,6 @@
 
 static std::unique_ptr<Boss> currentBoss;
 
-void BossInnit(BossData* boss)
-{
-    boss->bossTimer=89;
-    boss->fighting=0;
-}
-
 void BossPoint(Data* data)
 {
     switch (data->boss.nowboss)
@@ -23,6 +17,17 @@ void BossPoint(Data* data)
     }
 
     currentBoss->Innit();
+}
+
+void BossInnit(Data* data)
+{
+    data->boss.bossTimer=89;
+    data->boss.fighting=0;
+    if(currentBoss != NULL)
+    {
+        currentBoss->Innit();
+    }
+    
 }
 
 void BossManager(Data* data)//rework later

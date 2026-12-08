@@ -4,8 +4,8 @@
 
 #define cd 15
 #define timer 10
-#define anigap 0.5
-#define tilecap 9
+#define anigap 0.135
+#define tilecap 5
 #define pass 3
 
 struct cord
@@ -30,7 +30,7 @@ public:
     void SkillInnit();
     void SkillGen();
     void SkillUpdate();
-    bool DeployTile(cord target, int n);
+    bool DeployTile(cord target, int tc);
 
 private:
     Data* data;
@@ -40,16 +40,17 @@ private:
     float routeTimer;
     float aniTimer;
     bool active, gen;
+    int dir;
     int tile_count, gen_count;
     cord target;
     bool tile_map[20][20]={0};
 
-    cord mhtMap[12] = {{0, 3}, {-1, 2}, {-2, 1},
+    /*cord mhtMap[12] = {{0, 3}, {-1, 2}, {-2, 1},
                         {-3, 0}, {-2, -1}, {-1, -2},
                         {0, -3}, {1, -2}, {2, -1},
-                        {3, 0}, {2, 1}, {1, 2}};
-    /*cord mhtMap[20]={{0, 5}, {-1, 4}, {-2, 3}, {-3, 2},{-4, 1},
+                        {3, 0}, {2, 1}, {1, 2}};*/
+    cord mhtMap[20]={{0, 5}, {-1, 4}, {-2, 3}, {-3, 2},{-4, 1},
                 {-5, 0}, {-4, -1}, {-3, -2}, {-2, -3}, {-1, -4},
                 {0, -5}, {1, -4}, {2, -3}, {3, -2}, {4, -1},
-                {5, 0}, {4, 1}, {3, 2}, {2, 3}, {1, 4}};*/
+                {5, 0}, {4, 1}, {3, 2}, {2, 3}, {1, 4}};
 };
