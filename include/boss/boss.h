@@ -9,7 +9,7 @@ public:
     virtual ~Boss() = default;
 
     virtual void Innit() = 0;
-    virtual void Update() = 0;
+    virtual int Update() = 0;
     virtual bool Finished() =0;
     virtual bool Failed() = 0;
 
