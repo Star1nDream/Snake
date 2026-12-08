@@ -69,7 +69,7 @@ void SnakeLogic(Data* data)
     // 2. 撞牆或撞到障礙判定
     if (nextHead.x < 0 || nextHead.x >= data->map.w ||
         nextHead.y < 0 || nextHead.y >= data->map.h ||
-        data->map.ocupy[nextHead.y][nextHead.x])
+        data->map.ocupy[nextHead.x][nextHead.y])
     {
         data->snake.gameOver = true;
         //TraceLog(LOG_INFO, "bonk");

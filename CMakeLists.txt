@@ -19,8 +19,8 @@ add_executable(snake #as a variable/ group name
     code/button.cpp
     code/snake.cpp
     code/slider.cpp
-    code/boss/boss.cpp
-    code/boss/lachesis.cpp
+    #code/boss/boss.cpp
+    #code/boss/lachesis.cpp
     code/apple.cpp
     #add other cpp for main game
     )
