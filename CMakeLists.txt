@@ -19,13 +19,15 @@ add_executable(snake #as a variable/ group name
     code/button.cpp
     code/snake.cpp
     code/slider.cpp
-    code/boss/boss.cpp
-    code/boss/lachesis.cpp
+    #code/boss/boss.cpp
+    #code/boss/lachesis.cpp
+    code/apple.cpp
     #add other cpp for main game
     )
 target_link_libraries(snake PRIVATE raylib)
 target_include_directories(snake PRIVATE include)
 target_include_directories(snake PRIVATE include/boss)
+target_include_directories(snake PRIVATE include/apple)
 target_compile_definitions(snake PRIVATE 
     IMG_DIR="${CMAKE_CURRENT_SOURCE_DIR}/resource/img"
     ADO_DIR="${CMAKE_CURRENT_SOURCE_DIR}/resource/audio"

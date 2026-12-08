@@ -5,6 +5,7 @@
 #include "snake.h"
 #include "data.h"
 #include "color.h"
+#include "apple.h"
 
 void GameOverDraw(Data* data)
 {
@@ -49,6 +50,8 @@ void Render(Data* data)
         {
             data->menu.set_bt.Draw();
             MapDraw(&data->map);
+            AppleDraw(data);
+            DrawTexture(data->rsc.lachesis, 748, 20, WHITE);
             OverlayDraw();
             SnakeDraw(data);
             break;
@@ -61,6 +64,7 @@ void Render(Data* data)
         case DEATH_ANIM:
         {
             MapDraw(&data->map);
+            AppleDraw(data);
             OverlayDraw();
             SnakeDraw(data);
             break;
