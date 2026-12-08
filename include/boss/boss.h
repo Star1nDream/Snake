@@ -8,8 +8,8 @@ class Boss
 public:
     virtual ~Boss() = default;
 
-    virtual void Innit(Data* data) = 0;
-    virtual void Update(Data* data) = 0;
+    virtual void Innit() = 0;
+    virtual void Update() = 0;
     virtual bool Finished() =0;
     virtual bool Failed() = 0;
 
