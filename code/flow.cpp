@@ -4,6 +4,7 @@
 #include "snake.h"
 #include "data.h"
 #include "apple.h"
+#include "booster.h"
 #include "boss.h"
 
 void FlowInit(FlowData* flow)
@@ -53,6 +54,7 @@ void FlowUpdate(Data* data)
                 data->map.h = 20;
                 SnakeSetup(data);
                 AppleSpawn(data);
+                BoosterReset(data);
                 data->flow.state = PLAYING;
             }
             break;
@@ -64,6 +66,7 @@ void FlowUpdate(Data* data)
                 MapInnit(data);
                 SnakeSetup(data);
                 AppleSpawn(data);
+                BoosterReset(data);
                 data->flow.state = PLAYING;
             }
             if (data->menu.set_bt.IsClicked())
@@ -75,6 +78,7 @@ void FlowUpdate(Data* data)
         }
         case PLAYING:
             SnakeInput(&data->snake);
+            BoosterUpdate(data);
             SnakeLogic(data);
             if(GetGameOver(&data->snake)==true)
             {
