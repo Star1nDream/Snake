@@ -5,7 +5,7 @@
 static bool IsSubTileBlocked(Data* data, int x, int y)
 {
     // 1. 檢查障礙物（若你的 map.h 仍使用 ocupy，請將 wall 改回 ocupy）
-    if (data->map.wall[x][y])
+    if (data->map.ocupy[x][y])
     {
         return true;
     }

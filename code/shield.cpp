@@ -6,7 +6,7 @@
 static bool IsShieldTileBlocked(Data* data, int x, int y)
 {
     // 1. 檢查障礙物
-    if (data->map.wall[x][y])
+    if (data->map.ocupy[x][y])
     {
         return true;
     }

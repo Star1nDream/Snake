@@ -52,12 +52,12 @@ bool Lachesis::DeployTile(cord tg, int tc)///////////keep the n and random to tu
     }
     int x=tg.x + mhtMap[dir].x;
     int y=tg.y + mhtMap[dir].y;
-    if(x<0 || x>19 || y<0 || y>19 || data->map.wall[x][y]==1) //check if current choice is valid
+    if(x<0 || x>19 || y<0 || y>19 || data->map.ocupy[x][y]==1) //check if current choice is valid
     {
         //TraceLog(LOG_INFO, TextFormat("fail: [%d][%d] + [%d][%d]", tg.x, tg.y ,mhtMap[dir].x , mhtMap[dir].y ));
         return 0;
     } 
-    data->map.wall[x][y]=1;
+    data->map.ocupy[x][y]=1;
     tile_map[x][y]=1;
     tile_count++;
     gen_count++;
@@ -111,7 +111,7 @@ void Lachesis::SkillUpdate()
         }
         return;
     }
-    if(routeTimer >= timer)
+    if(routeTimer >= timer-1.25*pass_count)
     {
         fail = true;
     }
