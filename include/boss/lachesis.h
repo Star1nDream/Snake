@@ -1,6 +1,7 @@
 #pragma once
 
 #include "boss.h"
+#include "dialog.h"
 
 #define cd 11.5
 #define timer 8
@@ -27,7 +28,7 @@ public:
     //bool Finished() override;
     //bool Failed() override;
 
-    void SkillInnit();
+    void SkillInnit(Data* data);
     void SkillGen();
     void SkillUpdate();
     bool DeployTile(cord target, int tc);

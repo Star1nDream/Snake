@@ -8,6 +8,7 @@
 #include "apple.h"
 #include "booster.h"
 #include "boss.h"
+#include "dialog.h"
 
 #define GRID 24
 
@@ -21,4 +22,5 @@ struct Data
     AppleData apple;
     BoosterData booster;
     BossData boss;
+    DialogueData dialog;
 };

@@ -96,6 +96,7 @@ void FlowUpdate(Data* data)
             {
                 BossManager(data);
                 BossUpdate(data);
+                DialogueUpdate(data);
             }
             break;
         case PAUSED:

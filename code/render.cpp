@@ -58,6 +58,7 @@ void Render(Data* data)
             if(data->flow.mode == HARD)
             {
                 BossDraw(data);
+                DialogueDraw(data);
             }
             break;
         }

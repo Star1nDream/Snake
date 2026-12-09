@@ -26,7 +26,7 @@ void Lachesis::Innit()
     active=false;
     gen=false;
 }
-void Lachesis::SkillInnit()
+void Lachesis::SkillInnit(Data* data)
 {
     skillCD=0;
     routeTimer=0;
@@ -35,6 +35,7 @@ void Lachesis::SkillInnit()
     aniTimer=0;
     active=true;
     gen=true;
+    DialogueShow(data, "Follow the path of fate.", 3);
 }
 
 bool Lachesis::DeployTile(cord tg, int tc)///////////keep the n and random to turn left and right for a bit
@@ -133,7 +134,7 @@ int Lachesis::Update()
 
     if(skillCD >= cd)
     {
-        SkillInnit();
+        SkillInnit(data);
         TraceLog(LOG_INFO, "skill");
     }
     if(gen)

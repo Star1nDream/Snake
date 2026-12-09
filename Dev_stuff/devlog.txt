@@ -1,4 +1,13 @@
 
+26/12/09 --Aster
+yesterday and today morning together, finished the basics logic part of Lachesis
+Hell I would say
+but it's done now
+todo: polish everything, mindwork the leveling system
+    -bgm, sfx, more dialog
+    -draw material for next boss if I get lucky
+Over and out, for now.
+
 26/17/02 --Aster
 drew Lachesis and put her in
 but in a temperary code line tho
