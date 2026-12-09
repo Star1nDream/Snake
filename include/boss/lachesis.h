@@ -2,8 +2,8 @@
 
 #include "boss.h"
 
-#define cd 15
-#define timer 7.5
+#define cd 11.5
+#define timer 8
 #define anigap 0.135
 #define tilecap 5
 #define pass 3

@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
 
-#define bossgap 60
+#define bossgap 40
 
 enum BossID
 {

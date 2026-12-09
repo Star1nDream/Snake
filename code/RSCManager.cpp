@@ -66,6 +66,7 @@ int Load(RscData* rsc)
 
     //boss
     l*=LoadAndCheck(&rsc->lachesis, IMG_DIR "/boss/lachesis/lachesis.png");
+    l*=LoadAndCheck(&rsc->lachesis_skill, IMG_DIR "/boss/lachesis/lachesis_skill.png");
     l*=LoadAndCheck(&rsc->lachesis_select, IMG_DIR "/boss/lachesis/lachesis_select.png");
 
     //bgms

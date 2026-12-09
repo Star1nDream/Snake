@@ -149,7 +149,9 @@ int Lachesis::Update()
 
 void Lachesis::Draw(Data* data)
 {
-    DrawTexture(data->rsc.lachesis, 748, 20, WHITE);
+    Texture2D sprite;
+    sprite = (skillCD >= cd-0.75 || skillCD <= 1.5) ? data->rsc.lachesis_skill : data->rsc.lachesis;
+    DrawTexture(sprite, 748, 20, WHITE);
     for(int i=0; i<20 ; i++)
     {
         for(int j=0; j<20 ; j++)
