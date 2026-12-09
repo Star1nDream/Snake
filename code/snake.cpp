@@ -75,7 +75,7 @@ static Direction PickBounceDirection(Data* data)
     {
         Point p = StepPoint(head, d);
         if (IsInsideMap(data->map, p) &&
-            !data->map.ocupy[p.x][p.y] &&
+            !data->map.wall[p.x][p.y] &&
             !IsBodyAt(data->snake, p))
         {
             return d;
@@ -173,8 +173,8 @@ void SnakeLogic(Data* data)
         }
     }
 
-    // 3. 撞到障礙物 (ocupy) 判定：有盾牌或無敵時直接穿過
-    if (data->map.ocupy[nextHead.x][nextHead.y])
+    // 3. 撞到障礙物 (wall) 判定：有盾牌或無敵時直接穿過
+    if (data->map.wall[nextHead.x][nextHead.y])
     {
         if (!TryUseShield(&data->snake))
         {

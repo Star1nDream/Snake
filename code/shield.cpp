@@ -6,7 +6,7 @@
 static bool IsShieldTileBlocked(Data* data, int x, int y)
 {
     // 1. 檢查障礙物
-    if (data->map.ocupy[x][y])
+    if (data->map.wall[x][y])
     {
         return true;
     }
@@ -123,8 +123,14 @@ void ShieldDraw(Data* data)
     float cy = data->map.map_y + data->shield.pos.y * GRID + GRID / 2.0f;
 
     // 之後若有盾牌貼圖，可比照 AppleDraw 改為 DrawTexturePro
-    DrawCircle((int)cx, (int)cy, GRID * 0.42f, Blue[1]);
-    DrawCircleLines((int)cx, (int)cy, GRID * 0.42f, Blue[2]);
+    DrawTexturePro(
+    data->rsc.shield,
+    { 0, 0, (float)data->rsc.shield.width, (float)data->rsc.shield.height },
+    { cx, cy, (float)GRID, (float)GRID },
+    { 0, 0 },
+    0.0f,
+    WHITE
+);
 }
 
 // 在左側 UI 框內顯示盾牌數量與無敵倒數

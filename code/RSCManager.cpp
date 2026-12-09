@@ -64,7 +64,7 @@ int Load(RscData* rsc)
     l*=LoadAndCheck(&rsc->apple, IMG_DIR "/food/apple.png");
     l*=LoadAndCheck(&rsc->fast, IMG_DIR "/food/fast.png");
     l*=LoadAndCheck(&rsc->sub, IMG_DIR "/food/sub.png");
-    l*=LoadAndCheck(&rsc->sheild, IMG_DIR "/food/sheild.png");
+    l*=LoadAndCheck(&rsc->shield, IMG_DIR "/food/shield.png");
 
     //boss
     l*=LoadAndCheck(&rsc->lachesis, IMG_DIR "/boss/lachesis/lachesis.png");
@@ -124,7 +124,7 @@ void Unload(RscData* rsc)
     UnloadTexture(rsc->apple);
     UnloadTexture(rsc->fast);
     UnloadTexture(rsc->sub);
-    UnloadTexture(rsc->sheild);
+    UnloadTexture(rsc->shield);
 
     //boss
     UnloadTexture(rsc->lachesis);

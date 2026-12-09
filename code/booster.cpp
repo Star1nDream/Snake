@@ -6,7 +6,7 @@
 static bool IsBoosterTileBlocked(Data* data, int x, int y)
 {
     // 1. 檢查障礙物
-    if (data->map.ocupy[x][y])
+    if (data->map.wall[x][y])
     {
         return true;
     }
@@ -25,7 +25,16 @@ static bool IsBoosterTileBlocked(Data* data, int x, int y)
     {
         return true;
     }
-
+    // 4. 檢查 Shield，避免道具重疊
+    if (data->shield.active && data->shield.pos.x == x && data->shield.pos.y == y)
+    {
+        return true;
+    }
+    // // 5. 檢查 sub，避免道具重疊
+    // if (data->sub.active && data->sub.pos.x == x && data->sub.pos.y == y)
+    // {
+    //     return true;
+    // }
     return false;
 }
 
@@ -116,10 +125,12 @@ void BoosterDraw(Data* data)
     float px = data->map.map_x + data->booster.pos.x * GRID;
     float py = data->map.map_y + data->booster.pos.y * GRID;
 
-    DrawTexture(
+    DrawTexturePro(
         data->rsc.fast,
-        px,
-        py,
+        { 0, 0, (float)data->rsc.fast.width, (float)data->rsc.fast.height },
+        { px, py, (float)GRID, (float)GRID },
+        { 0, 0 },
+        0.0f,
         WHITE
     );
 }

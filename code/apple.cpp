@@ -4,8 +4,8 @@
 
 static bool IsTileBlocked(Data* data, int x, int y)
 {
-    // 1. 檢查障礙物（對齊 map.h 的 bool ocupy[20][20]）
-    if (data->map.ocupy[x][y])
+    // 1. 檢查障礙物（對齊 map.h 的 bool wall[20][20]）
+    if (data->map.wall[x][y])
     {
         return true;
     }

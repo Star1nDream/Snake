@@ -27,7 +27,7 @@ struct RscData
 
     //food
     Texture2D apple;
-    Texture2D fast, sub, sheild;
+    Texture2D fast, sub, shield;
 
     //bgms
     Music bgm_1;

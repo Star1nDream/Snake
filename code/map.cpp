@@ -11,7 +11,6 @@ void MapInnit(Data* data)
     {
         for(int j=0;j<20;j++)
         {
-            data->map.ocupy[i][j]=0;
             data->map.wall[i][j]=0;
         }
     }
