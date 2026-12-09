@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
 
-#define bossgap 90
+#define bossgap 60
 
 enum BossID
 {
@@ -42,5 +42,5 @@ protected:
 void BossInnit(Data* data);
 void BossPoint(Data* data);
 void BossManager(Data* data);
-void BossUpdate();
+void BossUpdate(Data* data);
 void BossDraw(Data* data);

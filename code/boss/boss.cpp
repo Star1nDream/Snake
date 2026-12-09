@@ -22,7 +22,7 @@ void BossPoint(Data* data)
 void BossInnit(Data* data)
 {
     data->boss.bossTimer=89;
-    data->boss.fighting=0;
+    data->boss.fighting= false;
     if(currentBoss != NULL)
     {
         currentBoss->Innit();
@@ -40,19 +40,32 @@ void BossManager(Data* data)//rework later
         id = LACHESIS ; 
         data->boss.nowboss = id;
         BossPoint(data);
+        data->boss.fighting = true;
         data->boss.bossTimer=0;
     }
     
 }
 
-void BossUpdate()
+void BossUpdate(Data* data)
 {
-    if (currentBoss)
-        currentBoss->Update();
+    if (currentBoss && data->boss.fighting)
+    {   
+        int t = currentBoss->Update();
+        if (t == 1)
+        {
+            data->boss.fighting = false;
+        }
+        else if(t == -1)
+        {
+            data->boss.fighting = false;
+            data->snake.gameOver = true;
+        }
+        
+    }
 }
 
 void BossDraw(Data* data)
 {
-    if (currentBoss)
+    if (currentBoss && data->boss.fighting)
         currentBoss->Draw(data);
 }

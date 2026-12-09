@@ -41,12 +41,12 @@ bool Lachesis::DeployTile(cord tg, int tc)///////////keep the n and random to tu
     dir += GetRandomValue(-2-tc, 2+tc);
     if(dir<0)
     {
-        dir += 40;
-        dir %=20;
+        dir += 32;
+        dir %=16;
     }
-    else if(dir >19)
+    else if(dir >15)
     {
-        dir %= 20;
+        dir %= 16;
     }
     int x=tg.x + mhtMap[dir].x;
     int y=tg.y + mhtMap[dir].y;
@@ -78,7 +78,7 @@ void Lachesis::SkillGen()
         if(gen_count==0)
         {
             target={GetRandomValue(0,19), GetRandomValue(0, 19)};
-            dir=GetRandomValue(0, 19);
+            dir=GetRandomValue(0, 15);
         }
         int try_count = 0;
         while(!DeployTile(target, try_count) && try_count <20)//try to deploy until success

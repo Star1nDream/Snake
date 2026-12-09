@@ -95,7 +95,7 @@ void FlowUpdate(Data* data)
             if(data->flow.mode == HARD)
             {
                 BossManager(data);
-                BossUpdate();
+                BossUpdate(data);
             }
             break;
         case PAUSED:
