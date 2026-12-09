@@ -3,7 +3,7 @@
 #include "boss.h"
 
 #define cd 15
-#define timer 12
+#define timer 7.5
 #define anigap 0.135
 #define tilecap 5
 #define pass 3

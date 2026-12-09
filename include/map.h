@@ -9,6 +9,7 @@ struct MapData
     int map_x;
     int map_y;
     bool ocupy[20][20]={0};
+    bool wall[20][20]={0};
 };
 
 

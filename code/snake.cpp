@@ -76,9 +76,10 @@ void SnakeLogic(Data* data)
         case RIGHT: nextHead.x++; break;
     }
 
-    // 2. 撞牆或撞到障礙判定  || data->map.ocupy[nextHead.x][nextHead.y]
+    // 2. 撞牆或撞到障礙判定  
     if (nextHead.x < 0 || nextHead.x >= data->map.w ||
-        nextHead.y < 0 || nextHead.y >= data->map.h )
+        nextHead.y < 0 || nextHead.y >= data->map.h || 
+        data->map.wall[nextHead.x][nextHead.y] )
     {
         data->snake.gameOver = true;
         //TraceLog(LOG_INFO, "bonk");

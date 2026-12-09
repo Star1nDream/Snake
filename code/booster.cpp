@@ -116,13 +116,6 @@ void BoosterDraw(Data* data)
     float px = data->map.map_x + data->booster.pos.x * GRID;
     float py = data->map.map_y + data->booster.pos.y * GRID;
 
-    // 之後若有載入貼圖，可比照 AppleDraw 改用 DrawTexturePro
-    /*DrawCircle(
-        (int)(px + GRID / 2.0f),
-        (int)(py + GRID / 2.0f),
-        GRID * 0.4f,
-        Yellow[1]
-    );*/
     DrawTexture(
         data->rsc.fast,
         px,

@@ -7,6 +7,7 @@ Lachesis::Lachesis(Data* data)
 {
     this->data= data;
 }
+
 void Lachesis::Innit()
 {
     TraceLog(LOG_INFO, "Lachesis innit");
@@ -52,7 +53,7 @@ bool Lachesis::DeployTile(cord tg, int tc)///////////keep the n and random to tu
     int y=tg.y + mhtMap[dir].y;
     if(x<0 || x>19 || y<0 || y>19 || data->map.ocupy[x][y]==1) //check if current choice is valid
     {
-        TraceLog(LOG_INFO, TextFormat("fail: [%d][%d] + [%d][%d]", tg.x, tg.y ,mhtMap[dir].x , mhtMap[dir].y ));
+        //TraceLog(LOG_INFO, TextFormat("fail: [%d][%d] + [%d][%d]", tg.x, tg.y ,mhtMap[dir].x , mhtMap[dir].y ));
         return 0;
     } 
     data->map.ocupy[x][y]=1;
@@ -62,7 +63,7 @@ bool Lachesis::DeployTile(cord tg, int tc)///////////keep the n and random to tu
     target.x += mhtMap[dir].x;
     target.y += mhtMap[dir].y;
     
-    TraceLog(LOG_INFO, TextFormat("gen: [%d][%d] + [%d][%d], %d", tg.x, tg.y ,mhtMap[dir].x , mhtMap[dir].y , tile_count));
+    //TraceLog(LOG_INFO, TextFormat("gen: [%d][%d] + [%d][%d], %d", tg.x, tg.y ,mhtMap[dir].x , mhtMap[dir].y , tile_count));
     return 1;
 }
 
@@ -102,8 +103,9 @@ void Lachesis::SkillUpdate()
         tile_count--;
         if(tile_count<=0)
         {
-            TraceLog(LOG_INFO, "pass");
             pass_count++;
+            TraceLog(LOG_INFO, TextFormat("pass, %d, %.2f", pass_count, skillCD));
+            routeTimer = 0;
             active=false;
         }
         return;

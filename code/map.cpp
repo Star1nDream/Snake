@@ -7,6 +7,14 @@ void MapInnit(Data* data)
 {
     data->map.w = data->menu.W_sl.GetValue();
     data->map.h = data->menu.H_sl.GetValue();
+    for(int i=0;i<20;i++)
+    {
+        for(int j=0;j<20;j++)
+        {
+            data->map.ocupy[i][j]=0;
+            data->map.wall[i][j]=0;
+        }
+    }
 }
 
 void MapDraw(MapData* map)//if later change reso ->variable-fy 480 and 270 and GRID prob
