@@ -23,6 +23,11 @@ static bool IsTileBlocked(Data* data, int x, int y)
     {
         return true;
     }
+    // 4. 檢查 Shield，避免道具重疊
+    if (data->shield.active && data->shield.pos.x == x && data->shield.pos.y == y)
+    {
+        return true;
+    }
 
     return false;
 }

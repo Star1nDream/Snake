@@ -6,7 +6,9 @@
 #include "data.h"
 #include "color.h"
 #include "apple.h"
+#include "booster.h"
 #include "boss.h"
+#include "shield.h"
 
 void GameOverDraw(Data* data)
 {
@@ -53,7 +55,9 @@ void Render(Data* data)
             MapDraw(&data->map);
             AppleDraw(data);
             BoosterDraw(data);
+            ShieldDraw(data);
             OverlayDraw();
+            ShieldHUDDraw(data);
             SnakeDraw(data);
             if(data->flow.mode == HARD)
             {
@@ -70,7 +74,9 @@ void Render(Data* data)
         {
             MapDraw(&data->map);
             AppleDraw(data);
+            ShieldDraw(data);
             OverlayDraw();
+            ShieldHUDDraw(data);
             SnakeDraw(data);
             break;
         }

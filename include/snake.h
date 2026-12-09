@@ -25,6 +25,10 @@ struct SnakeData
     float boostTimer; // speed boost timer
     float boostDuration; // speed boost duration
     float boostFactor;   // 移動間隔倍率(越小越快)
+
+    int shieldCount; // 無敵盾牌數量
+    float invincibleTimer; // 無敵時間倒數(>0 表示無敵中)
+    float invincibleDuration; // 無敵秒數
 };
 
 
