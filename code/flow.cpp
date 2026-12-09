@@ -7,6 +7,7 @@
 #include "booster.h"
 #include "boss.h"
 #include "shield.h"
+#include "sub.h"
 
 void FlowInit(FlowData* flow)
 {
@@ -59,6 +60,7 @@ void FlowUpdate(Data* data)
                 BoosterReset(data);
                 BossInnit(data);
                 ShieldReset(data);
+                SubReset(data);
                 data->flow.state = PLAYING;
             }
             break;
@@ -72,6 +74,7 @@ void FlowUpdate(Data* data)
                 AppleSpawn(data);
                 BoosterReset(data);
                 ShieldReset(data);
+                SubReset(data);
                 data->flow.state = PLAYING;
             }
             if (data->menu.set_bt.IsClicked())
@@ -85,6 +88,7 @@ void FlowUpdate(Data* data)
             SnakeInput(&data->snake);
             BoosterUpdate(data);
             ShieldUpdate(data);
+            SubUpdate(data);
             SnakeLogic(data);
             if(GetGameOver(&data->snake)==true)
             {

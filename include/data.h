@@ -10,6 +10,7 @@
 #include "boss.h"
 #include "shield.h"
 #include "dialog.h"
+#include "sub.h"
 
 #define GRID 24
 
@@ -25,4 +26,5 @@ struct Data
     BossData boss;
     DialogueData dialog;
     ShieldData shield;
+    SubData sub;
 };

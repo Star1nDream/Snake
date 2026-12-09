@@ -9,6 +9,7 @@
 #include "booster.h"
 #include "boss.h"
 #include "shield.h"
+#include "sub.h"
 
 void GameOverDraw(Data* data)
 {
@@ -56,6 +57,7 @@ void Render(Data* data)
             AppleDraw(data);
             BoosterDraw(data);
             ShieldDraw(data);
+            SubDraw(data);
             OverlayDraw();
             ShieldHUDDraw(data);
             SnakeDraw(data);
@@ -76,6 +78,8 @@ void Render(Data* data)
             MapDraw(&data->map);
             AppleDraw(data);
             ShieldDraw(data);
+            SubDraw(data);
+            BoosterDraw(data);
             OverlayDraw();
             ShieldHUDDraw(data);
             SnakeDraw(data);

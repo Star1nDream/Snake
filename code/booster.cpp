@@ -30,11 +30,11 @@ static bool IsBoosterTileBlocked(Data* data, int x, int y)
     {
         return true;
     }
-    // // 5. 檢查 sub，避免道具重疊
-    // if (data->sub.active && data->sub.pos.x == x && data->sub.pos.y == y)
-    // {
-    //     return true;
-    // }
+    // 5. 檢查 sub，避免道具重疊
+    if (data->sub.active && data->sub.pos.x == x && data->sub.pos.y == y)
+    {
+        return true;
+    }
     return false;
 }
 

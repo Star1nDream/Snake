@@ -7,6 +7,7 @@
 #include "apple.h"
 #include "booster.h"
 #include "shield.h"
+#include "sub.h"
 
 using namespace std;
 
@@ -216,6 +217,13 @@ void SnakeLogic(Data* data)
     {
         data->shield.active = false;
         data->snake.shieldCount++;
+    }
+
+    // 8. 吃到 sub 道具：縮短蛇身（保底 3 節）
+    if (SubCheckEat(data, nextHead))
+    {
+        data->sub.active = false;
+        SubApplyEffect(data);
     }
 }
 
