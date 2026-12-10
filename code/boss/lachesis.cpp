@@ -89,7 +89,7 @@ void Lachesis::SkillGen()
             dir++;
             try_count++;
         }
-        if((try_count>19 && gen_count >0) || gen_count >= tilecap )
+        if((try_count>19 && gen_count >0) || gen_count >= tilecap + pass_count )
         {
             gen=false;
         }
@@ -109,10 +109,14 @@ void Lachesis::SkillUpdate()
             TraceLog(LOG_INFO, TextFormat("pass, %d, %.2f", pass_count, skillCD));
             routeTimer = 0;
             active=false;
+            if(pass_count<pass)
+            {
+                DialogueShow(data, lines[GetRandomValue(11, 13)], 2);
+            }
         }
         return;
     }
-    if(routeTimer >= timer-1.25*pass_count)
+    if(routeTimer >= timer-1*pass_count)
     {
         fail = true;
     }
@@ -122,19 +126,18 @@ int Lachesis::Update()
 {
     skillCD += GetFrameTime();
     routeTimer += GetFrameTime();
-    if(fail)
-    {
-        TraceLog(LOG_INFO, "failed");
-        DialogueShow(data, lines[GetRandomValue(8, 10)], 3);
-        return -1;
-    }
     if(pass_count== pass)
     {
         //win=true;
         DialogueShow(data, lines[GetRandomValue(5, 7)], 3);
         return 1;
     }
-
+    if(fail)
+    {
+        TraceLog(LOG_INFO, "failed");
+        DialogueShow(data, lines[GetRandomValue(8, 10)], 2);
+        return -1;
+    }
     if(skillCD >= cd)
     {
         SkillInnit(data);
@@ -154,7 +157,7 @@ int Lachesis::Update()
 void Lachesis::Draw(Data* data)
 {
     Texture2D sprite;
-    sprite = (skillCD >= cd-0.75 || skillCD <= 1.5) ? data->rsc.lachesis_skill : data->rsc.lachesis;
+    sprite = (skillCD >= cd-0.75 || skillCD <= 1.5 || fail) ? data->rsc.lachesis_skill : data->rsc.lachesis;
     DrawTexture(sprite, 748, 20, WHITE);
     for(int i=0; i<20 ; i++)
     {

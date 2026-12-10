@@ -12,7 +12,7 @@ struct DialogueData
     bool active = false;
 
     float displayTimer = 0.0f;
-    float displayDuration = 3.0f;
+    float displayDuration = 2.0f;
 
     float charTimer = 0.0f;
     int visibleChars = 0;

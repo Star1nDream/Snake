@@ -9,38 +9,46 @@ std::string NewLiner(
     float spacing
 )
 {
-    std::istringstream stream(text);// makes input processable
+    std::stringstream stream(text);
+    std::string segment;
+    std::string output;
 
-    std::string output; // complete text with \n
-    std::string line; //current single line of text
-    std::string word; // get one single word from original text
-
-    while (stream >> word)
+    while (std::getline(stream, segment, '\n'))
     {
-        std::string testLine = line.empty()
-            ? word
-            : line + " " + word;
+        std::stringstream words(segment);
 
-        float width = MeasureTextEx(
-            font,
-            testLine.c_str(),
-            fontSize,
-            spacing
-        ).x;
+        std::string word;
+        std::string line;
 
-        if(width > MAXWIDTH && !line.empty()) //too wide
+        while (words >> word)
         {
-            output += (line + '\n'); //current line measurement complete, inserts in with \n
-            line = word; //new line starts with the too-long-to-fit word
-        }
-        else
-        {
-            line=testLine; //width is okay, renew the current line 
+            std::string testLine = line.empty()
+                ? word
+                : line + " " + word;
+
+            float width = MeasureTextEx(
+                font,
+                testLine.c_str(),
+                fontSize,
+                spacing
+            ).x;
+
+            if (width > MAXWIDTH && !line.empty())
+            {
+                output += line + "\n";
+                line = word;
+            }
+            else
+            {
+                line = testLine;
+            }
         }
 
+        output += line + "\n";
     }
 
-    output += line; //put in the last line
+    if (!output.empty())
+        output.pop_back();
 
     return output;
 }
@@ -54,8 +62,8 @@ void DialogueShow(
     data->dialog.text = NewLiner(data->rsc.alagard, text, 18, 1);
     data->dialog.active = true;
 
-    data->dialog.displayTimer = 3.0f;
-    data->dialog.displayDuration = duration;
+    data->dialog.displayTimer = duration;
+    //data->dialog.displayDuration = duration;
 
     data->dialog.visibleChars = 0;
     data->dialog.charTimer = 0.0f;

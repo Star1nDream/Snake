@@ -169,6 +169,7 @@ void SnakeLogic(Data* data)
         }
         else
         {
+            data->dialog.displayTimer = 0;
             data->snake.gameOver = true;
             return;
         }
@@ -189,6 +190,7 @@ void SnakeLogic(Data* data)
     {
         if (!TryUseShield(&data->snake))
         {
+            data->dialog.displayTimer = 0;
             data->snake.gameOver = true;
             return;
         }

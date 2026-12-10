@@ -66,6 +66,6 @@ void BossUpdate(Data* data)
 
 void BossDraw(Data* data)
 {
-    if (currentBoss && data->boss.fighting)
+    if (currentBoss && (data->boss.fighting || data->dialog.active))
         currentBoss->Draw(data);
 }

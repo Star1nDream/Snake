@@ -127,7 +127,8 @@ void FlowUpdate(Data* data)
             break;
         case DEATH_ANIM:
         {
-            if(SnakeDTimeUpdate(&data->snake))
+            DialogueUpdate(data);
+            if(SnakeDTimeUpdate(&data->snake) && !data->dialog.active)
             {
                 data->flow.state = GAME_OVER;
             }

@@ -75,14 +75,19 @@ void Render(Data* data)
         }
         case DEATH_ANIM:
         {
-            MapDraw(&data->map);
-            AppleDraw(data);
-            ShieldDraw(data);
-            SubDraw(data);
-            BoosterDraw(data);
+            //MapDraw(&data->map);
+            //AppleDraw(data);
+            //ShieldDraw(data);
+            //SubDraw(data);
+            //BoosterDraw(data);
             OverlayDraw();
-            ShieldHUDDraw(data);
+            //ShieldHUDDraw(data);
             SnakeDraw(data);
+            if(data->flow.mode == HARD)
+            {
+                BossDraw(data);
+                DialogueDraw(data);
+            }
             break;
         }
         case GAME_OVER:

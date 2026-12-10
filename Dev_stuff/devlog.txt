@@ -1,4 +1,9 @@
 
+26/12/10 --Aster
+fixed little wall/ocupy bug
+complete dialog sys
+Over and out, for now.
+
 26/12/09 --Aster
 yesterday and today morning together, finished the basics logic part of Lachesis
 Hell I would say

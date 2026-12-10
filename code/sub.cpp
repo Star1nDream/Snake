@@ -110,7 +110,7 @@ void SubApplyEffect(Data* data)
         }
     }
 }
-
+ 
 void SubDraw(Data* data)
 {
     if (!data->sub.active) return;

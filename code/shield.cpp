@@ -124,8 +124,8 @@ void ShieldDraw(Data* data)
                    (((int)(data->shield.lifeTimer * 8.0f) % 2) == 0);
     if (!visible) return;
 
-    float cx = data->map.map_x + data->shield.pos.x * GRID + GRID / 2.0f;
-    float cy = data->map.map_y + data->shield.pos.y * GRID + GRID / 2.0f;
+    float cx = data->map.map_x + data->shield.pos.x * GRID;
+    float cy = data->map.map_y + data->shield.pos.y * GRID;
 
     // 之後若有盾牌貼圖，可比照 AppleDraw 改為 DrawTexturePro
     DrawTexturePro(
