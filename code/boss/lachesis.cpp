@@ -25,6 +25,7 @@ void Lachesis::Innit()
     //win = false;
     active=false;
     gen=false;
+    DialogueShow(data, lines[GetRandomValue(0, 1)], 3);
 }
 void Lachesis::SkillInnit(Data* data)
 {
@@ -35,7 +36,7 @@ void Lachesis::SkillInnit(Data* data)
     aniTimer=0;
     active=true;
     gen=true;
-    DialogueShow(data, "Follow the path of fate.", 3);
+    DialogueShow(data, lines[GetRandomValue(2, 4)], 3);
 }
 
 bool Lachesis::DeployTile(cord tg, int tc)///////////keep the n and random to turn left and right for a bit
@@ -124,11 +125,13 @@ int Lachesis::Update()
     if(fail)
     {
         TraceLog(LOG_INFO, "failed");
+        DialogueShow(data, lines[GetRandomValue(8, 10)], 3);
         return -1;
     }
     if(pass_count== pass)
     {
         //win=true;
+        DialogueShow(data, lines[GetRandomValue(5, 7)], 3);
         return 1;
     }
 

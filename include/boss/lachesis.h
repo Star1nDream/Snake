@@ -58,4 +58,18 @@ private:
                 {-5, 0}, {-4, -1}, {-3, -2}, {-2, -3}, {-1, -4},
                 {0, -5}, {1, -4}, {2, -3}, {3, -2}, {4, -1},
                 {5, 0}, {4, 1}, {3, 2}, {2, 3}, {1, 4}};*/
+
+    std::string lines[11]= {
+        "Let us see how far yours shall reach.",
+        "I found you.\n Soon, fate will, too",
+        "A path has been assigned.\n Follow where fate has placed you",
+        "Your next steps have been measureed.\n Do not deviate.\n Do not stray.",
+        "Let your future be shown.\n One point... and another.",
+        "Very well.\n May your thread carry you far."
+        "Go on.\n Your thread does not end here.",
+        "Measurements have been completed.\n Carry on, if you may.",
+        "Your thread has been measured.\n There is no further to go.",
+        "You have strayed from your path.\n And there is none in front.",
+        "Those who defy fate will destroy their own future."
+    };
 };
