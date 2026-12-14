@@ -36,7 +36,7 @@ int main()
     LoadSnakeTextures();
     Texture2D snake_tail = LoadTexture(IMG_DIR "/snake/snake_tail.png");
     Texture2D start = LoadTexture(IMG_DIR "/ui/start_0.png");
-    Texture2D test = LoadTexture(IMG_DIR "/Lachesis.png");
+    Texture2D test = LoadTexture(IMG_DIR "/boss/cthulhu/altar.png");
 
     // 確認圖片是否成功載入
     if (test.id == 0 )
