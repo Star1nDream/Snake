@@ -15,6 +15,7 @@ struct RscData
     //boss
     Texture2D lachesis, lachesis_skill;
     Texture lachesis_select;
+    Texture2D cthulhu, cthulhu_skill;
 
     //uis
     Texture2D start_img[2];
