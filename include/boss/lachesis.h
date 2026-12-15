@@ -7,13 +7,8 @@
 #define timer 10.5
 #define anigap 0.135
 #define tilecap 5
-#define pass 3
 
-struct cord
-{
-    int x;
-    int y;
-};
+
 
 
 
@@ -38,6 +33,7 @@ public:
 private:
     Data* data;
     int pass_count;
+    int pass = 3;
     bool fail;
     float skillCD;
     float routeTimer;

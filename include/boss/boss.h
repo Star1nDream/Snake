@@ -1,11 +1,18 @@
 #pragma once
 #include <memory>
 
-#define bossgap 40
+#define bossgap 30
+
+struct cord
+{
+    int x;
+    int y;
+};
 
 enum BossID
 {
-    LACHESIS
+    LACHESIS,
+    CTHULHU
 };
 
 struct Data;

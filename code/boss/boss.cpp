@@ -1,5 +1,6 @@
 #include "boss.h"
 #include "lachesis.h"
+#include "cthulhu.h"
 #include "data.h"
 
 
@@ -10,8 +11,12 @@ void BossPoint(Data* data)
     switch (data->boss.nowboss)
     {
         case LACHESIS:
-            TraceLog(LOG_INFO, "point");
+            TraceLog(LOG_INFO, "boss: Lachesis");
             currentBoss = std::make_unique<Lachesis>(data);
+            break;
+        case CTHULHU:
+            TraceLog(LOG_INFO, "boss: Cthulhu");
+            currentBoss = std::make_unique<Cthulhu>(data);
             break;
 
     }
@@ -37,7 +42,7 @@ void BossManager(Data* data)//rework later
     {
         TraceLog(LOG_INFO, "manager");
         BossID id;
-        id = LACHESIS ; 
+        id = CTHULHU; 
         data->boss.nowboss = id;
         BossPoint(data);
         data->boss.fighting = true;

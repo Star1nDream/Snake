@@ -72,6 +72,11 @@ int Load(RscData* rsc)
     l*=LoadAndCheck(&rsc->lachesis_select, IMG_DIR "/boss/lachesis/lachesis_select.png");
     l*=LoadAndCheck(&rsc->cthulhu, IMG_DIR "/boss/cthulhu/cthulhu.png");
     l*=LoadAndCheck(&rsc->cthulhu_skill, IMG_DIR "/boss/cthulhu/cthulhu_skill.png");
+    l*=LoadAndCheck(&rsc->altar, IMG_DIR "/boss/cthulhu/altar.png");
+    l*=LoadAndCheck(&rsc->altar_p, IMG_DIR "/boss/cthulhu/altar_p.png");
+    l*=LoadAndCheck(&rsc->windup, IMG_DIR "/boss/cthulhu/windup.png");
+    l*=LoadAndCheck(&rsc->eye, IMG_DIR "/boss/cthulhu/eye.png");
+    l*=LoadAndCheck(&rsc->fog, IMG_DIR "/boss/cthulhu/fog.png");
 
     //bgms
     rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");
@@ -130,6 +135,15 @@ void Unload(RscData* rsc)
 
     //boss
     UnloadTexture(rsc->lachesis);
+    UnloadTexture(rsc->lachesis_select);
+    UnloadTexture(rsc->lachesis_skill);
+    UnloadTexture(rsc->cthulhu);
+    UnloadTexture(rsc->cthulhu_skill);
+    UnloadTexture(rsc->altar);
+    UnloadTexture(rsc->altar_p);
+    UnloadTexture(rsc->windup);
+    UnloadTexture(rsc->eye);
+    UnloadTexture(rsc->fog);
 
     //bgms
     UnloadMusicStream(rsc->bgm_1);

@@ -45,7 +45,7 @@ static bool TryUseShield(SnakeData* snake)
     {
         return true;
     }
-    if (snake->shieldCount > 0)
+    if (snake->shieldCount > 0)     
     {
         snake->shieldCount--;
         snake->invincibleTimer = snake->invincibleDuration;
