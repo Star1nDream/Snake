@@ -14,74 +14,121 @@ void Cthulhu::Innit()
     
     for(int i=0;i<4;i++)
     {
-        altar_cord[i]={0, 0};
+        altar_cord[i]={-1, -1};
     }
-    exit = {0,0};
+    exit_index = -1;
+    rotate = 0;
+    pass_count = 0;
+    fail_count = 0;
+    gen = true;
+    windup = false;
+    windupTimer = 1.5;
+    find = false;
    
     //DialogueShow(data, lines[GetRandomValue(0, 1)], 3);
 }
 
-void Cthulhu::wallfy(int index)
+void Cthulhu::wallfy()
 {
-    data->map.wall[altar_cord[index].x][altar_cord[index].y] = true;
-    data->map.wall[altar_cord[index].x+1][altar_cord[index].y] = true;
-    data->map.wall[altar_cord[index].x][altar_cord[index].y+1] = true;
-    data->map.wall[altar_cord[index].x+1][altar_cord[index].y+1] = true;
-
-    data->map.ocupy[altar_cord[index].x][altar_cord[index].y] = true;
-    data->map.ocupy[altar_cord[index].x+1][altar_cord[index].y] = true;
-    data->map.ocupy[altar_cord[index].x][altar_cord[index].y+1] = true;
-    data->map.ocupy[altar_cord[index].x+1][altar_cord[index].y+1] = true;
+    for(int i=0;i<4;i++)
+    {
+        if(i != exit_index)
+        {
+            for(int j=0;j<2;j++)
+            {
+                for(int k=0;k<2;k++)
+                {
+                    data->map.wall[altar_cord[i].x + j][altar_cord[i].y + k] = true;
+                }
+            }
+        }
+    }
 }
 
-void Cthulhu::dewallfy(int index)
+void Cthulhu::altar_apply()
 {
-    data->map.wall[altar_cord[index].x][altar_cord[index].y] = false;
-    data->map.wall[altar_cord[index].x+1][altar_cord[index].y] = false;
-    data->map.wall[altar_cord[index].x][altar_cord[index].y+1] = false;
-    data->map.wall[altar_cord[index].x+1][altar_cord[index].y+1] = false;
-
-    data->map.ocupy[altar_cord[index].x][altar_cord[index].y] = false;
-    data->map.ocupy[altar_cord[index].x+1][altar_cord[index].y] = false;
-    data->map.ocupy[altar_cord[index].x][altar_cord[index].y+1] = false;
-    data->map.ocupy[altar_cord[index].x+1][altar_cord[index].y+1] = false;
+    for(int i=0;i<4;i++)
+    {
+        for(int j=0;j<2;j++)
+        {
+            for(int k=0;k<2;k++)
+            {
+                data->map.ocupy[altar_cord[i].x + j][altar_cord[i].y + k] = true;
+                /*if(i != exit_index)
+                {
+                    data->map.wall[altar_cord[i].x + j][altar_cord[i].y + k] = true;    
+                }*/
+            }
+        }
+    }
 }
 
 void Cthulhu::offset(int index)
 {
+    rotate = 0;
     int t = GetRandomValue(1,3);
-    int o = GetRandomValue(-2,2);
+    int ox = GetRandomValue(-2,2);
+    int oy = GetRandomValue(-2,2);
     switch (t)
     {
         case 1:
         {
-            altar_cord[index].x += o;
+            altar_cord[index].x += ox;
+            if(ox == 0)
+            {
+                rotate = 1;
+            }
             break;
         }
         case 2:
         {
-            altar_cord[index].y += o;
+            altar_cord[index].y += oy;
+            if(oy == 0)
+            {
+                rotate = 1;
+            }
             break;
         }
         case 3:
         {
-            altar_cord[index].x += o;
-            altar_cord[index].y += o;
+            altar_cord[index].x += ox;
+            altar_cord[index].y += oy;
+            if(ox == 0 || oy == 0)
+            {
+                rotate = 1;
+            }
             break;
         }
     }
-    data->map.ocupy[altar_cord[index].x][altar_cord[index].y] = true;
-    data->map.ocupy[altar_cord[index].x+1][altar_cord[index].y] = true;
-    data->map.ocupy[altar_cord[index].x][altar_cord[index].y+1] = true;
-    data->map.ocupy[altar_cord[index].x+1][altar_cord[index].y+1] = true;
-    exit = altar_cord[index];
     return;
+}
+
+bool Cthulhu::altar_cal()
+{
+    for(int i=0;i<4;i++)
+    {
+        for(int j=0;j<2;j++)
+        {
+            for(int k=0;k<2;k++)
+            {
+                if(altar_cord[i].x+j < 0 || altar_cord[i].x+j > 19 || altar_cord[i].y+k < 0 || altar_cord[i].y+k > 19)
+                {
+                    return 0;
+                }
+                else if(data->map.ocupy[altar_cord[i].x+j][altar_cord[i].y+k])
+                {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 1;
 }
 
 void Cthulhu::altar_gen()
 {
-    int ans = GetRandomValue(0,3);
-    int r = GetRandomValue(0,6);
+    exit_index = GetRandomValue(0,3);
+    int r = GetRandomValue(2,6);
     int t = GetRandomValue(1,2);
     switch (t)
     {
@@ -89,14 +136,10 @@ void Cthulhu::altar_gen()
         {
             for(int i=0;i<4;i++)
             {
-                altar_cord[i]={(CrossMap[i].x + cos(i*PI/2)*r), (CrossMap[i].y + sin(i*PI/2)*r)};
-                if(i == ans)
+                altar_cord[i]={(CrossMap[i].x + (int)roundf(cos(i*PI/2)*r)), (CrossMap[i].y - (int)roundf(sin(i*PI/2)*r))};
+                if(i == exit_index)
                 {
                     offset(i);
-                }
-                else
-                {
-                    wallfy(i);
                 }
             }
             break;
@@ -105,14 +148,10 @@ void Cthulhu::altar_gen()
         {
             for(int i=0;i<4;i++)
             {
-                altar_cord[i]={(XMap[i].x + sqrt(2)*sin((2*i+1)*PI/4)*r), (XMap[i].y + sqrt(2)*cos((2*i+1)*PI/4)*r)};
-                if(i == ans)
+                altar_cord[i]={(XMap[i].x + (int)roundf(sqrt(2)*sin((2*i+1)*PI/4)*r)), (XMap[i].y + (int)roundf(sqrt(2)*cos((2*i+1)*PI/4)*r))};
+                if(i == exit_index)
                 {
                     offset(i);
-                }
-                else
-                {
-                    wallfy(i);
                 }
             }
             break;
@@ -123,32 +162,38 @@ void Cthulhu::altar_gen()
 
 int Cthulhu::Update()
 {
-    skillCD += GetFrameTime();
-    routeTimer += GetFrameTime();
-    if(pass_count== pass)
+    if(pass_count == pass)
     {
         //win=true;
         DialogueShow(data, lines[GetRandomValue(5, 7)], 3);
         return 1;
     }
-    if(fail)
+    if(fail_count == fail)
     {
         TraceLog(LOG_INFO, "failed");
         DialogueShow(data, lines[GetRandomValue(8, 10)], 2);
         return -1;
     }
-    if(skillCD >= cd)
+    while(gen)
     {
-        SkillInnit(data);
-        TraceLog(LOG_INFO, "skill");
+        altar_gen();
+        if(altar_cal())
+        {
+            altar_apply();
+            gen = false;
+            windup = true;
+            break;
+        }
     }
-    if(gen)
+    if(windup)
     {
-        SkillGen();
-    }
-    if(active)
-    {
-        SkillUpdate();
+        windupTimer -= GetFrameTime();
+        if(windupTimer <= 0)
+        {
+            wallfy();
+            windup = false;
+            find = true;
+        }
     }
     return 0;
 }
@@ -158,17 +203,5 @@ void Cthulhu::Draw(Data* data)
     Texture2D sprite;
     sprite = (skillCD >= cd-0.75 || skillCD <= 1.5 || fail) ? data->rsc.lachesis_skill : data->rsc.lachesis;
     DrawTexture(sprite, 748, 20, WHITE);
-    for(int i=0; i<20 ; i++)
-    {
-        for(int j=0; j<20 ; j++)
-        {
-            if(tile_map[i][j])
-            {
-                DrawTexture(data->rsc.lachesis_select, 
-                            data->map.map_x + GRID*i,
-                            data->map.map_y + GRID*j,
-                            WHITE);
-            }
-        }
-    }
+    
 }

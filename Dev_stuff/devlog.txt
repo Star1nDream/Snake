@@ -1,4 +1,11 @@
 
+26/12/15 --Aster
+done basic part of altar gen logic
+on the line : find altar logic, phantom fog & eye of revelation, draw (altar & windup warning)
+will see if gen run too long that i need to add safety
+running low on time lol
+Over and out, for now.
+
 26/12/10 --Aster
 fixed little wall/ocupy bug
 complete dialog sys
