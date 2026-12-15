@@ -26,7 +26,7 @@ void BossPoint(Data* data)
 
 void BossInnit(Data* data)
 {
-    data->boss.bossTimer=89;
+    data->boss.bossTimer= 29;
     data->boss.fighting= false;
     if(currentBoss != NULL)
     {
@@ -37,16 +37,19 @@ void BossInnit(Data* data)
 
 void BossManager(Data* data)//rework later
 {
-    data->boss.bossTimer += GetFrameTime();
-    if(data->boss.bossTimer >= bossgap)
+    if(data->boss.fighting == false)
     {
-        TraceLog(LOG_INFO, "manager");
-        BossID id;
-        id = CTHULHU; 
-        data->boss.nowboss = id;
-        BossPoint(data);
-        data->boss.fighting = true;
-        data->boss.bossTimer=0;
+        data->boss.bossTimer += GetFrameTime();
+        if(data->boss.bossTimer >= bossgap)
+        {
+            TraceLog(LOG_INFO, "manager");
+            BossID id;
+            id = CTHULHU; 
+            data->boss.nowboss = id;
+            BossPoint(data);
+            data->boss.fighting = true;
+            data->boss.bossTimer=0;
+        }
     }
     
 }

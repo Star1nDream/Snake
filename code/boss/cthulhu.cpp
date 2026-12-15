@@ -16,12 +16,23 @@ void Cthulhu::Innit()
     {
         altar_cord[i]={-1, -1};
     }
+    for(int i=0;i<20;i++)
+    {
+        for(int j=0;j<20;j++)
+        {
+            fogMap[i][j] = false; 
+        }
+    }
     exit_index = -1;
     rotate = 0;
     pass_count = 0;
     fail_count = 0;
     stage = GEN;
     windupTimer = 1;
+    fogTimer = 0;
+    fog_rad = 18;
+    eye_pos = {-1, -1};
+    eye_gen();
    
     //DialogueShow(data, lines[GetRandomValue(0, 1)], 3);
 }
@@ -210,13 +221,51 @@ void Cthulhu::altar_detect()
 
 void Cthulhu::eye_gen()
 {
+    int x,y;
     while(1)
     {
-        int x = GetRandomValue(0, 19);
-        int y = GetRandomValue(0, 19);
+        x = GetRandomValue(0, 19);
+        y = GetRandomValue(0, 19);
         if(data->map.ocupy[x][y] == false)
         {
+            eye_pos={x, y};
+            data->map.ocupy[x][y] == true;
             break;
+        }
+    }
+}
+
+void Cthulhu::eye_update()
+{
+    if(data->snake.snake[0].x == eye_pos.x && data->snake.snake[0].y == eye_pos.y)
+    {
+        fog_rad += 3;
+        data->map.ocupy[eye_pos.x][eye_pos.y] = false;
+        eye_gen();
+    }
+}
+
+void Cthulhu::fogUpdate()
+{
+    fogTimer += GetFrameTime();
+    if(fogTimer >= fogtimegap && fog_rad > 4)
+    {
+        fogTimer -= fogtimegap;
+        fog_rad -=1;
+    }
+    for(int i=0;i<20;i++)
+    {
+        for(int j=0;j<20;j++)
+        {
+            if(abs(data->snake.snake[0].x-i) + abs(data->snake.snake[0].y-j) > fog_rad)
+            {
+                fogMap[i][j] = true; 
+            }
+            else
+            {
+                fogMap[i][j] = false;
+            }
+            
         }
     }
 }
@@ -259,6 +308,8 @@ int Cthulhu::Update()
     {
         altar_detect();
     }
+    fogUpdate();
+    eye_update();
     return 0;
 }
 
@@ -296,4 +347,20 @@ void Cthulhu::Draw(Data* data)
             }
         }
     }
+
+    if(pass_count < pass)
+    {
+        for(int i=0;i<20;i++)
+        {
+            for(int j=0;j<20;j++)
+            {
+                if(fogMap[i][j])
+                {
+                    DrawTexture(data->rsc.fog, data->map.map_x + GRID*i, data->map.map_y + GRID*j, WHITE);
+                }
+            }
+        }
+        DrawTexture(data->rsc.eye, data->map.map_x + GRID*eye_pos.x, data->map.map_y + GRID*eye_pos.y, WHITE);    
+    }
+    
 }
