@@ -10,6 +10,9 @@ void BossPoint(Data* data)
 {
     switch (data->boss.nowboss)
     {
+        case NONE:
+            currentBoss.reset();
+            return;
         case LACHESIS:
             TraceLog(LOG_INFO, "boss: Lachesis");
             currentBoss = std::make_unique<Lachesis>(data);
@@ -28,11 +31,29 @@ void BossInnit(Data* data)
 {
     data->boss.bossTimer= 29;
     data->boss.fighting= false;
-    if(currentBoss != NULL)
+    data->boss.boss_index = 0;
+    data->boss.nowboss = NONE;
+    currentBoss.reset();
+    /*if(currentBoss != NULL)
     {
         currentBoss->Innit();
-    }
+    }*/
     
+}
+
+void BossChoose(Data* data)
+{
+    int c=0;
+    while(1)
+    {
+        c=GetRandomValue(1, bossamount);
+        if(c != data->boss.boss_index)
+        {
+            data->boss.boss_index = c;
+            return;
+        }
+    }
+
 }
 
 void BossManager(Data* data)//rework later
@@ -43,8 +64,9 @@ void BossManager(Data* data)//rework later
         if(data->boss.bossTimer >= bossgap)
         {
             TraceLog(LOG_INFO, "manager");
-            BossID id;
-            id = CTHULHU; 
+            BossChoose(data);
+            BossID id = (BossID)data->boss.boss_index;
+            //id = LACHESIS; 
             data->boss.nowboss = id;
             BossPoint(data);
             data->boss.fighting = true;

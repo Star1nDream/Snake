@@ -59,7 +59,7 @@ void DialogueShow(
     float duration
 )
 {
-    data->dialog.text = NewLiner(data->rsc.alagard, text, 18, 1);
+    data->dialog.text = NewLiner(data->rsc.alagard, text, 18, 1.2);
     data->dialog.active = true;
 
     data->dialog.displayTimer = duration;
@@ -108,7 +108,7 @@ void DialogueDraw(Data* data)
         shownText.c_str(),
         {755, 225},
         18,
-        1,
+        1.2,
         WHITE
     );
 }

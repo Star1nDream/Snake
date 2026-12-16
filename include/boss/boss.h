@@ -1,7 +1,8 @@
 #pragma once
 #include <memory>
 
-#define bossgap 30
+#define bossgap 15
+#define bossamount 2
 
 struct cord
 {
@@ -11,6 +12,7 @@ struct cord
 
 enum BossID
 {
+    NONE,
     LACHESIS,
     CTHULHU
 };
@@ -22,6 +24,7 @@ struct BossData
     bool fighting;
     float bossTimer;
     BossID nowboss;
+    int boss_index;
 };
 
 class Boss

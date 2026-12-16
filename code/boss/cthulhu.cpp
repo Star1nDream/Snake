@@ -34,7 +34,7 @@ void Cthulhu::Innit()
     eye_pos = {-1, -1};
     eye_gen();
    
-    //DialogueShow(data, lines[GetRandomValue(0, 1)], 3);
+    DialogueShow(data, lines[GetRandomValue(0, 2)], 3);
 }
 
 void Cthulhu::gen_innit()
@@ -239,6 +239,10 @@ void Cthulhu::eye_update()
 {
     if(data->snake.snake[0].x == eye_pos.x && data->snake.snake[0].y == eye_pos.y)
     {
+        if(fog_rad <= 4)
+        {
+            fog_rad += 2;
+        }
         fog_rad += 3;
         data->map.ocupy[eye_pos.x][eye_pos.y] = false;
         eye_gen();
@@ -248,9 +252,9 @@ void Cthulhu::eye_update()
 void Cthulhu::fogUpdate()
 {
     fogTimer += GetFrameTime();
-    if(fogTimer >= fogtimegap && fog_rad > 4)
+    if(fogTimer >= (fogtimegap - 0.17*pass) && fog_rad > 4)
     {
-        fogTimer -= fogtimegap;
+        fogTimer -= (fogtimegap - 0.17*pass);
         fog_rad -=1;
     }
     for(int i=0;i<20;i++)
@@ -275,13 +279,13 @@ int Cthulhu::Update()
     if(pass_count == pass)
     {
         //win=true;
-        DialogueShow(data, lines[GetRandomValue(5, 7)], 3);
+        DialogueShow(data, lines[GetRandomValue(3, 5)], 3);
         return 1;
     }
     if(fail_count == fail)
     {
         TraceLog(LOG_INFO, "failed");
-        DialogueShow(data, lines[GetRandomValue(8, 10)], 2);
+        DialogueShow(data, lines[GetRandomValue(6, 8)], 2);
         return -1;
     }
     while(stage == GEN)

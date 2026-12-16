@@ -135,6 +135,7 @@ void FlowUpdate(Data* data)
             break;
         }
         case GAME_OVER:
+            data->boss.nowboss = NONE;
             if(RetryUpdate(&data->menu))
             {
                 data->flow.state = GAME_SETUP;

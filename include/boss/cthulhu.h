@@ -53,7 +53,15 @@ private:
     cord CrossMap[4]={{11, 9}, {9, 7}, {7, 9}, {9, 11}};
     cord XMap[4]={{11, 11}, {11, 7}, {7, 7}, {7, 11}}; //Merry Xmas lol
 
-    std::string lines[14]= {
-        
+    std::string lines[9]= {
+        "You have come far, little dreamer. Or have you ever left?",
+        "So... another visitor from the depths.",
+        "How long has it been... since the stars last whispered?",
+        "Go, then. The sea shell remember you.",
+        "Do not mistake this silence for an ending, little dreamer.",
+        "The stars have not yet aligned. We shall meet again.",
+        "And so... the dream claims another.",
+        "Once you enter the depths, there is no more dawn ahead.",
+        "In the silence beneath the waves, your little name shall fade."
     };
 };
