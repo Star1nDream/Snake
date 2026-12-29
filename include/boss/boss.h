@@ -38,6 +38,7 @@ public:
     //virtual bool Failed() = 0;
 
     virtual void Draw(Data* data) =0; //if need extra animation draw then unify
+    virtual void PreDraw(Data* data) =0;
 
 protected:
     //virtual void DrawBossSprite(Data* data) = 0;
@@ -54,3 +55,4 @@ void BossPoint(Data* data);
 void BossManager(Data* data);
 void BossUpdate(Data* data);
 void BossDraw(Data* data);
+void BGPreDraw(Data* data);

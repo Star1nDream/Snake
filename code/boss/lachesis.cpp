@@ -173,3 +173,8 @@ void Lachesis::Draw(Data* data)
         }
     }
 }
+
+void Lachesis::PreDraw(Data* data)
+{
+    return;
+}

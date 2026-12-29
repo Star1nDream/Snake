@@ -52,6 +52,10 @@ void Render(Data* data)
         }
         case PLAYING:
         {
+            if(data->flow.mode == HARD)
+            {
+                BGPreDraw(data);
+            }
             data->menu.set_bt.Draw();
             MapDraw(&data->map);
             AppleDraw(data);
@@ -75,11 +79,10 @@ void Render(Data* data)
         }
         case DEATH_ANIM:
         {
-            //MapDraw(&data->map);
-            //AppleDraw(data);
-            //ShieldDraw(data);
-            //SubDraw(data);
-            //BoosterDraw(data);
+            if(data->flow.mode == HARD)
+            {
+                BGPreDraw(data);
+            }
             OverlayDraw();
             //ShieldHUDDraw(data);
             SnakeDraw(data);

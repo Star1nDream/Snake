@@ -18,6 +18,7 @@ public:
     void Innit() override;
     int Update() override;
     void Draw(Data* data) override;
+    void PreDraw(Data* data) override;
 
     void gen_innit();
     void offset(int index);

@@ -20,6 +20,7 @@ public:
     void Innit() override;
     int Update() override;
     void Draw(Data* data) override;
+    void PreDraw(Data* data) override;
     //bool Finished() override;
     //bool Failed() override;
 

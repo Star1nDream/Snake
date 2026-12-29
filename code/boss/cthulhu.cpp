@@ -311,7 +311,7 @@ int Cthulhu::Update()
     if(stage == FIND)
     {
         altar_detect();
-    }
+    } 
     fogUpdate();
     eye_update();
     return 0;
@@ -319,6 +319,8 @@ int Cthulhu::Update()
 
 void Cthulhu::Draw(Data* data)
 {
+    DrawTexture(data->rsc.skull[fail_count], 140, 448, WHITE);
+
     Texture2D sprite;
     sprite = data->rsc.cthulhu;
     DrawTexture(sprite, 748, 20, WHITE);
@@ -367,4 +369,9 @@ void Cthulhu::Draw(Data* data)
         DrawTexture(data->rsc.eye, data->map.map_x + GRID*eye_pos.x, data->map.map_y + GRID*eye_pos.y, WHITE);    
     }
     
+}
+
+void Cthulhu::PreDraw(Data* data)
+{
+    DrawTexture(data->rsc.floor[pass_count], data->map.map_x, data->map.map_y, WHITE);
 }

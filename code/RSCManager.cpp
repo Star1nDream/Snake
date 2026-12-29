@@ -16,21 +16,26 @@ int LoadAndCheck(Texture2D* texture, const char* path)
     return 1;
 }
 
-int LoadSnakeTextures(RscData* rsc) //Load all snake body variant img
+int LoadMultiTexture(Texture2D* texture, const std::string& path, int n)
 {
     int l=1;
-    for (int i = 0; i < SNAKE_TEXTURE_COUNT; i++)
+    for(int i=0; i<n; i++)
     {
-        const char* path = TextFormat(IMG_DIR "/snake/snake_%d.png", i+1);
-        l*=LoadAndCheck(&rsc->snake_img[i],path);
+        std::string fullpath = path + std::to_string(i) + ".png" ;
+        l *= LoadAndCheck(texture+i, fullpath.c_str());
     }
     return l;
 }
-void UnloadSnakeTextures(RscData* rsc)
+
+void UnloadMultiTexture(Texture2D* texture, int n)
 {
-    for (Texture2D texture : rsc->snake_img)
+    for(int i = 0; i < n; i++)
     {
-        UnloadTexture(texture);
+        if(texture[i].id != 0)
+        {
+            UnloadTexture(texture[i]);
+            texture[i] = {};
+        }
     }
 }
 
@@ -70,6 +75,7 @@ int Load(RscData* rsc)
     l*=LoadAndCheck(&rsc->lachesis, IMG_DIR "/boss/lachesis/lachesis.png");
     l*=LoadAndCheck(&rsc->lachesis_skill, IMG_DIR "/boss/lachesis/lachesis_skill.png");
     l*=LoadAndCheck(&rsc->lachesis_select, IMG_DIR "/boss/lachesis/lachesis_select.png");
+
     l*=LoadAndCheck(&rsc->cthulhu, IMG_DIR "/boss/cthulhu/cthulhu.png");
     l*=LoadAndCheck(&rsc->cthulhu_skill, IMG_DIR "/boss/cthulhu/cthulhu_skill.png");
     l*=LoadAndCheck(&rsc->altar, IMG_DIR "/boss/cthulhu/altar.png");
@@ -77,6 +83,8 @@ int Load(RscData* rsc)
     l*=LoadAndCheck(&rsc->windup, IMG_DIR "/boss/cthulhu/windup.png");
     l*=LoadAndCheck(&rsc->eye, IMG_DIR "/boss/cthulhu/eye.png");
     l*=LoadAndCheck(&rsc->fog, IMG_DIR "/boss/cthulhu/fog.png");
+    l*= LoadMultiTexture(rsc->floor, IMG_DIR "/boss/cthulhu/floor_", 6);
+    l*= LoadMultiTexture(rsc->skull, IMG_DIR "/boss/cthulhu/skull_", 4);
 
     //bgms
     rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");
@@ -137,6 +145,7 @@ void Unload(RscData* rsc)
     UnloadTexture(rsc->lachesis);
     UnloadTexture(rsc->lachesis_select);
     UnloadTexture(rsc->lachesis_skill);
+
     UnloadTexture(rsc->cthulhu);
     UnloadTexture(rsc->cthulhu_skill);
     UnloadTexture(rsc->altar);
@@ -144,6 +153,8 @@ void Unload(RscData* rsc)
     UnloadTexture(rsc->windup);
     UnloadTexture(rsc->eye);
     UnloadTexture(rsc->fog);
+    UnloadMultiTexture(rsc->floor, 6);
+    UnloadMultiTexture(rsc->skull, 4);
 
     //bgms
     UnloadMusicStream(rsc->bgm_1);
