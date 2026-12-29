@@ -22,6 +22,7 @@ add_executable(snake #as a variable/ group name
     code/boss/boss.cpp
     code/boss/lachesis.cpp
     code/boss/cthulhu.cpp
+    code/boss/pele.cpp
     code/dialog.cpp
     code/apple.cpp
     code/booster.cpp
