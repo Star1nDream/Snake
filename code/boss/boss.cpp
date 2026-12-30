@@ -1,6 +1,7 @@
 #include "boss.h"
 #include "lachesis.h"
 #include "cthulhu.h"
+#include "pele.h"
 #include "data.h"
 
 
@@ -20,6 +21,10 @@ void BossPoint(Data* data)
         case CTHULHU:
             TraceLog(LOG_INFO, "boss: Cthulhu");
             currentBoss = std::make_unique<Cthulhu>(data);
+            break;
+        case PELE:
+            TraceLog(LOG_INFO, "boss: Pele");
+            currentBoss = std::make_unique<Pele>(data);
             break;
 
     }

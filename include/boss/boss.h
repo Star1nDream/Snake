@@ -2,7 +2,7 @@
 #include <memory>
 
 #define bossgap 15
-#define bossamount 2
+#define bossamount 3
 
 struct cord
 {
@@ -14,7 +14,8 @@ enum BossID
 {
     NONE,
     LACHESIS,
-    CTHULHU
+    CTHULHU,
+    PELE
 };
 
 struct Data;

@@ -61,6 +61,7 @@ void FlowUpdate(Data* data)
                 BossInnit(data);
                 ShieldReset(data);
                 SubReset(data);
+                MapInnit(data);
                 data->flow.state = PLAYING;
             }
             break;

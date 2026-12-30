@@ -116,7 +116,7 @@ void Lachesis::SkillUpdate()
         }
         return;
     }
-    if(routeTimer >= timer-1*pass_count)
+    if(routeTimer >= RouteTimeLimit-1*pass_count)
     {
         fail = true;
     }

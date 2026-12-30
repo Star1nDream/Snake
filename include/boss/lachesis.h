@@ -4,12 +4,12 @@
 #include "dialog.h"
 
 #define cd 11.5
-#define timer 10.5
+#define RouteTimeLimit 10.5
 #define anigap 0.135
 #define tilecap 5
 
 
-
+ 
 
 
 class Lachesis : public Boss
