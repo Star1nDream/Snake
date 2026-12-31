@@ -36,7 +36,7 @@ public:
 private:
     int pass = 5;
     int fail = 3;
-    float fogtimegap = 1.7;
+    float fogtimegap = 2.15;
 
     Data* data;
     int pass_count;

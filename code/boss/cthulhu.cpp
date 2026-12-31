@@ -252,9 +252,9 @@ void Cthulhu::eye_update()
 void Cthulhu::fogUpdate()
 {
     fogTimer += GetFrameTime();
-    if(fogTimer >= (fogtimegap - 0.17*pass - fog_rad*0.22) && fog_rad > 4)
+    if(fogTimer >= (fogtimegap - 0.13*pass - fog_rad*0.05) && fog_rad > 4)
     {
-        fogTimer -= (fogtimegap - 0.17*pass);
+        fogTimer -= (fogtimegap - 0.13*pass - fog_rad*0.05);
         fog_rad -=1;
     }
     for(int i=0;i<20;i++)
