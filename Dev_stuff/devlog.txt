@@ -1,4 +1,18 @@
 
+27/01/01 --Aster
+someone in the room with us started their new year with semi-feverish head and trucks of unfinished homeworks lol
+anyways, added the third boss Pele 
+the process was surprising quick and smooth, better than the past two
+and this one was more fun to make somehow, both lava crack generation and pushing the ice
+it's less mathmetic and more creative than past two i think
+also I was somehow better at drawing resources and even drew them more detailed
+all three boss' resources have different styles depending on my mood when i was drawing lol
+also renamed a lot of Cthulhu's resources cuz what was i doing lol, too hard to keep track between the variable name and the image
+yeah. next up is probably player's leveling and skill system after finishing Pele's protrait
+Over and out, for now. 
+
+[Between these two log, Aster was busy with all the finals and kinda just write code whenever and forgor to "log" out]
+
 26/12/15 --Aster
 done basic part of altar gen logic
 on the line : find altar logic, phantom fog & eye of revelation, draw (altar & windup warning)

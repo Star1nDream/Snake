@@ -232,6 +232,12 @@ int Pele::Update()
                 data->map.wall[i][j] = false;
             }
         }
+        for(crack_data c :crack) // deload lava
+        {
+            data->map.ocupy[c.pos.x][c.pos.y] = false;
+            data->map.wall[c.pos.x][c.pos.y] = false;
+        }
+        crack.clear();
         return 1;
     }
     if(fail)
