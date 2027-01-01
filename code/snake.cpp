@@ -227,6 +227,7 @@ void SnakeLogic(Data* data)
         data->sub.active = false;
         SubApplyEffect(data);
     }
+    //BossCollision();
 }
 
 bool GetGameOver(SnakeData* snake)

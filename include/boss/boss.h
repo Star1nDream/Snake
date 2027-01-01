@@ -35,11 +35,13 @@ public:
 
     virtual void Innit() = 0;
     virtual int Update() = 0;
+    //virtual void Collision();
     //virtual bool Finished() =0;
     //virtual bool Failed() = 0;
 
     virtual void Draw(Data* data) =0; //if need extra animation draw then unify
     virtual void PreDraw(Data* data) =0;
+    
 
 protected:
     //virtual void DrawBossSprite(Data* data) = 0;
@@ -57,3 +59,4 @@ void BossManager(Data* data);
 void BossUpdate(Data* data);
 void BossDraw(Data* data);
 void BGPreDraw(Data* data);
+//void BossCollision();

@@ -3,6 +3,19 @@
 #include "data.h"
 #include "color.h"
 
+int GridToPix(Data* data, int pos, char axis)
+{
+    switch (axis)
+    {
+    case 'x':
+        return data->map.map_x + GRID*pos;
+        break;
+    case 'y':
+        return data->map.map_y + GRID*pos;
+        break;
+    }
+}
+
 void MapInnit(Data* data)
 {
     data->map.w = (data->flow.mode==HARD) ? 20 : data->menu.W_sl.GetValue();

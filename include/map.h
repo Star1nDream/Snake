@@ -12,6 +12,6 @@ struct MapData
     bool wall[20][20]={0};
 };
 
-
+int GridToPix(Data* data, int pos, char axis);
 void MapInnit(Data* data);
 void MapDraw(MapData* map);

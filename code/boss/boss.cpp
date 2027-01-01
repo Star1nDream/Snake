@@ -29,7 +29,7 @@ void BossPoint(Data* data)
 
     }
 
-    currentBoss->Innit();
+    currentBoss->Innit(); 
 }
 
 void BossInnit(Data* data)
@@ -98,6 +98,18 @@ void BossUpdate(Data* data)
         
     }
 }
+
+/*void BossCollision()
+{
+    if (currentBoss)
+    {
+        currentBoss->Collision();
+    }
+}
+void Boss::Collision()
+{
+    return ;
+}*/
 
 void BossDraw(Data* data)
 {
