@@ -319,7 +319,7 @@ int Cthulhu::Update()
 
 void Cthulhu::Draw(Data* data)
 {
-    DrawTexture(data->rsc.skull[fail_count], 140, 448, WHITE);
+    DrawTexture(data->rsc.cthulhu_skull[fail_count], 140, 448, WHITE);
 
     Texture2D sprite;
     sprite = data->rsc.cthulhu;
@@ -332,7 +332,7 @@ void Cthulhu::Draw(Data* data)
             {
                 for(int k=0;k<2;k++)
                 {
-                    DrawTexture(data->rsc.windup, data->map.map_x + GRID*(altar_cord[i].x + j), data->map.map_y + GRID*(altar_cord[i].y + k), WHITE);
+                    DrawTexture(data->rsc.cthulhu_windup, data->map.map_x + GRID*(altar_cord[i].x + j), data->map.map_y + GRID*(altar_cord[i].y + k), WHITE);
                 }
             }
         }
@@ -340,7 +340,7 @@ void Cthulhu::Draw(Data* data)
         {
             if(i == exit_index)
             {
-                DrawTexturePro(data->rsc.altar_p, 
+                DrawTexturePro(data->rsc.cthulhu_altar_p, 
                             {0, 0, GRID*2, GRID*2},
                             {data->map.map_x + GRID*altar_cord[i].x + GRID, data->map.map_y + GRID*altar_cord[i].y + GRID, GRID*2, GRID*2},
                             {GRID, GRID},
@@ -349,7 +349,7 @@ void Cthulhu::Draw(Data* data)
             }
             else
             {
-                DrawTexture(data->rsc.altar, data->map.map_x + GRID*altar_cord[i].x, data->map.map_y + GRID*altar_cord[i].y, WHITE);
+                DrawTexture(data->rsc.cthulhu_altar, data->map.map_x + GRID*altar_cord[i].x, data->map.map_y + GRID*altar_cord[i].y, WHITE);
             }
         }
     }
@@ -362,16 +362,16 @@ void Cthulhu::Draw(Data* data)
             {
                 if(fogMap[i][j])
                 {
-                    DrawTexture(data->rsc.fog, data->map.map_x + GRID*i, data->map.map_y + GRID*j, WHITE);
+                    DrawTexture(data->rsc.cthulhu_fog, data->map.map_x + GRID*i, data->map.map_y + GRID*j, WHITE);
                 }
             }
         }
-        DrawTexture(data->rsc.eye, data->map.map_x + GRID*eye_pos.x, data->map.map_y + GRID*eye_pos.y, WHITE);    
+        DrawTexture(data->rsc.cthulhu_eye, data->map.map_x + GRID*eye_pos.x, data->map.map_y + GRID*eye_pos.y, WHITE);    
     }
     
 }
 
 void Cthulhu::PreDraw(Data* data)
 {
-    DrawTexture(data->rsc.floor[pass_count], data->map.map_x, data->map.map_y, WHITE);
+    DrawTexture(data->rsc.cthulhu_floor[pass_count], data->map.map_x, data->map.map_y, WHITE);
 }

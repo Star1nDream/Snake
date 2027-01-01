@@ -264,13 +264,13 @@ int Pele::Update()
 void Pele::Draw(Data* data)
 {
     Texture2D sprite;
-    sprite = data->rsc.lachesis;
+    sprite = data->rsc.lachesis;/////////////to be changed///////
     DrawTexture(sprite, 748, 20, WHITE);
     if(warning)
     {
         int px = on_x ? gen_row : ((dir == 1) ? -1 : 20);
         int py = on_y ? gen_row : ((dir == 1) ? -1 : 20);
-        DrawTexture(data->rsc.fog, 
+        DrawTexture(data->rsc.pele_warn, 
                     data->map.map_x + GRID*px,
                     data->map.map_y + GRID*py,
                     WHITE); 
@@ -278,16 +278,16 @@ void Pele::Draw(Data* data)
     for(crack_data& c :crack)
     {
         int px = c.pos.x, py = c.pos.y;
-        DrawTexture(data->rsc.lachesis_select, 
+        DrawTexture(data->rsc.pele_lava, 
                     data->map.map_x + GRID*px,
                     data->map.map_y + GRID*py,
                     WHITE);
     }
     if(icey)
     {
-        DrawTexture(data->rsc.eye, GridToPix(data, ice_pos.x, 'x'), GridToPix(data, ice_pos.y, 'y'), WHITE);
+        DrawTexture(data->rsc.pele_ice, GridToPix(data, ice_pos.x, 'x'), GridToPix(data, ice_pos.y, 'y'), WHITE);
     }
-    DrawTexture(core ? data->rsc.altar : data->rsc.windup, GridToPix(data, 8, 'x'), GridToPix(data, 8, 'y'), WHITE);
+    DrawTexture(core ? data->rsc.pele_core[pass_count] : data->rsc.pele_core_warn, GridToPix(data, 8, 'x'), GridToPix(data, 8, 'y'), WHITE);
 }
 
 void Pele::PreDraw(Data* data)

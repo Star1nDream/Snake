@@ -78,13 +78,19 @@ int Load(RscData* rsc)
 
     l*=LoadAndCheck(&rsc->cthulhu, IMG_DIR "/boss/cthulhu/cthulhu.png");
     l*=LoadAndCheck(&rsc->cthulhu_skill, IMG_DIR "/boss/cthulhu/cthulhu_skill.png");
-    l*=LoadAndCheck(&rsc->altar, IMG_DIR "/boss/cthulhu/altar.png");
-    l*=LoadAndCheck(&rsc->altar_p, IMG_DIR "/boss/cthulhu/altar_p.png");
-    l*=LoadAndCheck(&rsc->windup, IMG_DIR "/boss/cthulhu/windup.png");
-    l*=LoadAndCheck(&rsc->eye, IMG_DIR "/boss/cthulhu/eye.png");
-    l*=LoadAndCheck(&rsc->fog, IMG_DIR "/boss/cthulhu/fog.png");
-    l*= LoadMultiTexture(rsc->floor, IMG_DIR "/boss/cthulhu/floor_", 6);
-    l*= LoadMultiTexture(rsc->skull, IMG_DIR "/boss/cthulhu/skull_", 4);
+    l*=LoadAndCheck(&rsc->cthulhu_altar, IMG_DIR "/boss/cthulhu/cthulhu_altar.png");
+    l*=LoadAndCheck(&rsc->cthulhu_altar_p, IMG_DIR "/boss/cthulhu/cthulhu_altar_p.png");
+    l*=LoadAndCheck(&rsc->cthulhu_windup, IMG_DIR "/boss/cthulhu/cthulhu_windup.png");
+    l*=LoadAndCheck(&rsc->cthulhu_eye, IMG_DIR "/boss/cthulhu/cthulhu_eye.png");
+    l*=LoadAndCheck(&rsc->cthulhu_fog, IMG_DIR "/boss/cthulhu/cthulhu_fog.png");
+    l*= LoadMultiTexture(rsc->cthulhu_floor, IMG_DIR "/boss/cthulhu/cthulhu_floor_", 6);
+    l*= LoadMultiTexture(rsc->cthulhu_skull, IMG_DIR "/boss/cthulhu/cthulhu_skull_", 4);
+
+    l*= LoadAndCheck(&rsc->pele_lava, IMG_DIR "/boss/pele/pele_lava.png");
+    l*= LoadAndCheck(&rsc->pele_warn, IMG_DIR "/boss/pele/pele_warn.png");
+    l*= LoadAndCheck(&rsc->pele_ice, IMG_DIR "/boss/pele/pele_ice.png");
+    l*= LoadAndCheck(&rsc->pele_core_warn, IMG_DIR "/boss/pele/pele_core_warn.png");
+    l*= LoadMultiTexture(rsc->pele_core, IMG_DIR "/boss/pele/pele_core_", 4);
 
     //bgms
     rsc ->bgm_1 = LoadMusicStream(ADO_DIR "/bgm/006-Lab.wav");
@@ -148,13 +154,19 @@ void Unload(RscData* rsc)
 
     UnloadTexture(rsc->cthulhu);
     UnloadTexture(rsc->cthulhu_skill);
-    UnloadTexture(rsc->altar);
-    UnloadTexture(rsc->altar_p);
-    UnloadTexture(rsc->windup);
-    UnloadTexture(rsc->eye);
-    UnloadTexture(rsc->fog);
-    UnloadMultiTexture(rsc->floor, 6);
-    UnloadMultiTexture(rsc->skull, 4);
+    UnloadTexture(rsc->cthulhu_altar);
+    UnloadTexture(rsc->cthulhu_altar_p);
+    UnloadTexture(rsc->cthulhu_windup);
+    UnloadTexture(rsc->cthulhu_eye);
+    UnloadTexture(rsc->cthulhu_fog);
+    UnloadMultiTexture(rsc->cthulhu_floor, 6);
+    UnloadMultiTexture(rsc->cthulhu_skull, 4);
+
+    UnloadTexture(rsc->pele_lava);
+    UnloadTexture(rsc->pele_warn);
+    UnloadTexture(rsc->pele_ice);
+    UnloadTexture(rsc->pele_core_warn);
+    UnloadMultiTexture(rsc->pele_core, 4);
 
     //bgms
     UnloadMusicStream(rsc->bgm_1);

@@ -17,9 +17,14 @@ struct RscData
     Texture2D lachesis, lachesis_skill;
     Texture lachesis_select;
     Texture2D cthulhu, cthulhu_skill;
-    Texture2D altar, altar_p, windup;
-    Texture2D eye, fog;
-    Texture2D floor[6], skull[4];
+    Texture2D cthulhu_altar, cthulhu_altar_p, cthulhu_windup;
+    Texture2D cthulhu_eye, cthulhu_fog;
+    Texture2D cthulhu_floor[6], cthulhu_skull[4];
+    Texture2D pele;
+    Texture2D pele_lava, pele_warn;
+    Texture2D pele_ice;
+    Texture2D pele_core_warn;
+    Texture2D pele_core[4];
 
     //uis
     Texture2D start_img[2];
